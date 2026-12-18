@@ -1,0 +1,5 @@
+(a) 30 schedule pairs, 175500 rise/fall comparisons: per-channel bound holds
+(b) 200 random networks: u* <= u_N <= u(no audit), u_N nonincreasing in N
+    largest gap max_i (u_64 - u*)_i = 0.1156; 141 networks have gap > 1e-3 at N = 64; at N = 2^20 their largest gap is 9.4e-06 (largest rho(J) among them 1.733)
+    154 networks with rho(J) < 1: (I-J)^(-1) bound holds, least slack 2.841e-03
+RESULT: PASS

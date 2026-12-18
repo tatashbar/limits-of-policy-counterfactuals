@@ -1,0 +1,25 @@
+ok   r = 1/32  measured []      z3 sup over all histories 1/4      w'u = 1/4
+ok   r = 1/32  measured [0]     z3 sup over all histories 1/4      w'u = 1/4
+ok   r = 1/32  measured [0, 1]  z3 sup over all histories 1/4      w'u = 1/4
+ok   r = 1/16  measured []      z3 sup over all histories 1/2      w'u = 1/2
+ok   r = 1/16  measured [0]     z3 sup over all histories 43/128   w'u = 43/128
+ok   r = 1/16  measured [0, 1]  z3 sup over all histories 5/16     w'u = 5/16
+ok   r = 1/8   measured []      z3 sup over all histories 5/8      w'u = 5/8
+ok   r = 1/8   measured [0]     z3 sup over all histories 65/128   w'u = 65/128
+ok   r = 1/8   measured [0, 1]  z3 sup over all histories 7/16     w'u = 7/16
+ok   r = 3/16  measured []      z3 sup over all histories 3/4      w'u = 3/4
+ok   r = 3/16  measured [0]     z3 sup over all histories 21/32    w'u = 21/32
+ok   r = 3/16  measured [0, 1]  z3 sup over all histories 9/16     w'u = 9/16
+ok   r = 1/4   measured []      z3 sup over all histories 7/8      w'u = 7/8
+ok   r = 1/4   measured [0]     z3 sup over all histories 25/32    w'u = 25/32
+ok   r = 1/4   measured [0, 1]  z3 sup over all histories 11/16    w'u = 11/16
+ok   r = 5/16  measured []      z3 sup over all histories 1        w'u = 1
+ok   r = 5/16  measured [0]     z3 sup over all histories 29/32    w'u = 29/32
+ok   r = 5/16  measured [0, 1]  z3 sup over all histories 13/16    w'u = 13/16
+ok   r = 3/8   measured []      z3 sup over all histories 1        w'u = 1
+ok   r = 3/8   measured [0]     z3 sup over all histories 31/32    w'u = 31/32
+ok   r = 3/8   measured [0, 1]  z3 sup over all histories 15/16    w'u = 15/16
+ok   r = 1/2   measured []      z3 sup over all histories 1        w'u = 1
+ok   r = 1/2   measured [0]     z3 sup over all histories 1        w'u = 1
+ok   r = 1/2   measured [0, 1]  z3 sup over all histories 1        w'u = 1
+RESULT: PASS

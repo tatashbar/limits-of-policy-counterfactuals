@@ -1,0 +1,3 @@
+wrote paper/mean_width_by_distance.pdf
+checked exactly: u(1/8) = 5/8 (no audit) and 7/16 (both audits); kinks (1/16, 1/2), (5/16, 1), (1/32, 1/4), (13/32, 1)
+RESULT: PASS

@@ -1,0 +1,67 @@
+ok   centered measured profile is affine on [0,3/8],[3/8,5/8],[5/8,1]
+
+1. Identified interval of mean capacity use at t = 1/8, centered history,
+   measured schedules equal to the centered profile (8):
+   measured channels 0: [3/16, 13/16]  width 5/8
+ok      extrema for 0 measured = (Fraction(3, 16), Fraction(13, 16))
+   measured channels 1: [63/256, 193/256]  width 65/128
+ok      extrema for 1 measured = (Fraction(63, 256), Fraction(193, 256))
+   measured channels 2: [9/32, 23/32]  width 7/16
+ok      extrema for 2 measured = (Fraction(9, 32), Fraction(23, 32))
+ok      one measured channel: same interval whichever channel is measured
+
+2. Worst width over pairs of compatible economies that share the measured schedules:
+   A = []: enumerated 5/8 over 16 branches; w'u(r,A) = 5/8; u = [Fraction(5, 8), Fraction(5, 8)]
+ok      enumeration equals w'u for A = []
+   A = [0]: enumerated 65/128 over 24 branches; w'u(r,A) = 65/128; u = [Fraction(7, 16), Fraction(37, 64)]
+ok      enumeration equals w'u for A = [0]
+   A = [1]: enumerated 65/128 over 24 branches; w'u(r,A) = 65/128; u = [Fraction(37, 64), Fraction(7, 16)]
+ok      enumeration equals w'u for A = [1]
+   A = [0, 1]: enumerated 7/16 over 36 branches; w'u(r,A) = 7/16; u = [Fraction(7, 16), Fraction(7, 16)]
+ok      enumeration equals w'u for A = [0, 1]
+
+3. u(r, A) by the LP of Section 5 and closed form u = min(1, 8r, 2r + c):
+   u(1/8, none) = [Fraction(5, 8), Fraction(5, 8)], u(1/8, one) = [Fraction(7, 16), Fraction(37, 64)], u(1/8, both) = [Fraction(7, 16), Fraction(7, 16)]
+ok      u(1/8, none) = (5/8, 5/8) = closed form
+ok      u(1/8, both) = (7/16, 7/16) = closed form
+ok      u(1/8, one) = (7/16, 37/64) (measured channel into firm 1)
+ok      widths 5/8, 65/128, 7/16
+
+4. Table 1 and Section 1:
+   0 measured: means [3/16, 13/16], width 5/8, pure regret 5/16, lottery regret 5/32
+ok      row 0 of the table
+ok      pure regret = half width, lottery = quarter width (row 0)
+ok      lottery regret agrees with a grid search over adoption probabilities (row 0)
+   1 measured: means [63/256, 193/256], width 65/128, pure regret 65/256, lottery regret 65/512
+ok      row 1 of the table
+ok      pure regret = half width, lottery = quarter width (row 1)
+ok      lottery regret agrees with a grid search over adoption probabilities (row 1)
+   2 measured: means [9/32, 23/32], width 7/16, pure regret 7/32, lottery regret 7/64
+ok      row 2 of the table
+ok      pure regret = half width, lottery = quarter width (row 2)
+ok      lottery regret agrees with a grid search over adoption probabilities (row 2)
+ok      Section 1: guaranteed error 5/16 = half of 5/8
+ok      Section 1: worst error after both audits 7/32 = half of 7/16
+
+5. Purchase decision (each audit 1/50, pilot at 1/16 costs 1/25):
+   pilot=False audits=[]      width 5/8     cost 0     regret 5/32    total 5/32 (~0.156250)
+   pilot=False audits=[0]     width 65/128  cost 1/50  regret 65/512  total 1881/12800 (~0.146953)
+   pilot=False audits=[1]     width 65/128  cost 1/50  regret 65/512  total 1881/12800 (~0.146953)
+   pilot=False audits=[0, 1]  width 7/16    cost 1/25  regret 7/64    total 239/1600 (~0.149375)
+   pilot=True  audits=[]      width 1/2     cost 1/25  regret 1/8     total 33/200 (~0.165000)
+   pilot=True  audits=[0]     width 43/128  cost 3/50  regret 43/512  total 1843/12800 (~0.143984)
+   pilot=True  audits=[1]     width 43/128  cost 3/50  regret 43/512  total 1843/12800 (~0.143984)
+   pilot=True  audits=[0, 1]  width 5/16    cost 2/25  regret 5/64    total 253/1600 (~0.158125)
+ok      pilot alone gives width 1/2
+ok      both audits give 7/16 at cost 1/25
+ok      tolerance 1/2 costs exactly 1/25 (a single audit gives 65/128 > 1/2)
+   minimizers of cost + regret: [(True, (0,)), (True, (1,))]
+ok      minimizers are exactly a pilot plus one audit
+ok      width with pilot plus one audit is 43/128
+   net improvement 157/12800
+ok      net improvement = 5/32 - 43/512 - 3/50 = 157/12800
+
+6. Uniqueness:
+ok      largest slope of omega is 3/4 < 1 = m_i, so best responses contract by 3/4 in the sup norm
+
+RESULT: PASS

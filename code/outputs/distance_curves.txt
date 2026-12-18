@@ -1,0 +1,5 @@
+ok   no audits: 65 points, closed form = fixed point of (6) = z3 maximum
+ok   both audits: 65 points, closed form = fixed point of (6) = z3 maximum
+ok   kinks and marked values of Figure 1
+ok   curves coincide exactly for r <= 1/32 and differ for 1/32 < r < 13/32
+RESULT: PASS

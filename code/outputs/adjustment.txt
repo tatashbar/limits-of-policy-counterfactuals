@@ -1,0 +1,5 @@
+(a) 300 random instances with L_i r > 0: max |l - u| = 9.80e-15
+(b) max deviation of x^k from (1 + sigma v^k)/2 along the dynamics = 5.08e-15
+(c) r = 0, audited=True: least fixed point [0.0, 0.0], greatest [0.25, 0.25]
+(c) r = 0, audited=False: least fixed point [0.0, 0.0], greatest [0.5, 0.5]
+RESULT: PASS

@@ -1,0 +1,557 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation},pdfauthor={Tohid Atashbar}]{hyperref}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{definition}{Definition}
+\newcommand{\prog}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\mathbf{1}}
+\title{{\normalsize The Limits of Economic Policy --- Research Series, Paper III}\\[1.2ex] The Limits of Policy Counterfactuals\\[0.6ex] \large Partial Identification, Strategic Interaction, and Optimal Experimentation}
+\author{Tohid Atashbar\thanks{ORCID 0009-0006-9907-2777. The views expressed in this paper are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 18 December 2026\\[1.2ex] {\normalsize This is ongoing work. For the most recent version, check \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}.}}
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent We ask how far the prediction of an untried policy can be pinned down by exact data on the policies that have been tried. We study complete-information games in which each player chooses a capacity in $[0,1]$, marginal costs have known lower and upper slopes, the direct return to each player is Lipschitz in a distance between policies, investments interact through nondecreasing spillover schedules with known concave moduli, and the selection of an equilibrium is unrestricted. When the moduli are piecewise linear, a finite family of linear programs, whose number grows quickly with the data, tests whether the data fit the class and gives the exact set of joint predictions at finitely many untried policies. For general continuous concave moduli, the largest disagreement between two compatible economies, over all data the tried policies could have produced, is the greatest fixed point of an explicit monotone map that depends on the distance to the nearest tried policy. A technology audit of a spillover schedule makes it common to both economies and replaces $2\omega(h/2)$ by $\omega(h)$ in this map, where $\omega$ is its modulus; the two coincide when the modulus is linear. One pair of economies attains the bound at all untried policies at once, and, when all Lipschitz constants are positive, a pair with a unique equilibrium at every policy attains it at any finite set of untried policies. The same construction gives the least worst-case cost of pilot policies and technology audits that guarantees a prediction tolerance, and letting purchases respond to earlier findings does not lower it; choosing audits at least cost is at least as hard as a knapsack problem. For a binary adoption decision the known minimax-regret values of Manski apply, and the two economies attain them when the outside option is at the midpoint. In a two-firm example with exact historical data, two compatible economies predict average capacity use of $3/16$ and $13/16$, so no single forecast can guarantee an error below $5/16$; auditing both spillover schedules cuts the worst error, over everything the audits could reveal, to $7/32$, and every economy in the example has a unique equilibrium. Extensions cover strategic substitutes with a known interaction matrix, finite dynamic games, where the questions are decidable by quantifier elimination, and audits made only on a grid. This is Paper III of the series ``The Limits of Economic Policy''; Paper I is ``The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation'' and Paper II is ``The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare''. The paper has not yet been peer reviewed.
+\end{abstract}
+
+\noindent\textbf{JEL:} C57, C72, D04, C44. \quad \textbf{Keywords:} policy counterfactuals, partial identification, strategic complements, multiple equilibria, Lucas critique, minimax regret, experimental design.
+
+\section{Introduction}\label{sec:intro}
+
+A subsidy changes one firm's return. Its expansion raises the return to a supplier, whose expansion in turn makes the first firm more productive. Data on both firms under every old subsidy can leave the strength of this feedback unresolved. How much can that matter?
+
+We answer this question for a specified class of games (Section~\ref{sec:model}). Each player chooses a capacity in $[0,1]$. Marginal costs obey known secant bounds, the direct return to each player is Lipschitz in a metric on policies, and spillovers act through known exposure vectors, are nondecreasing and obey known concave moduli. Costs, returns and spillovers are otherwise unknown, and the selection of an equilibrium may differ across policies. The results are the following.
+\begin{enumerate}
+\item When the bounds on spillovers are piecewise linear, a finite (though possibly very large) collection of linear programs tests the data and gives the exact set of joint predictions at finitely many untried policies (Theorem~\ref{thm:test}).
+\item The largest disagreement, over all data the tried policies could have produced, is the greatest fixed point of an explicit map that depends only on the distance to the nearest tried policy; for piecewise-linear bounds one linear program computes it (Theorem~\ref{thm:frontier}). The map distinguishes an interaction audited in both economies from one that can differ between them; the two maps differ whenever the bound on how fast the interaction can change is strictly concave, and they coincide when it is linear. One pair of economies attains the bound at all untried policies at once. Theorem~\ref{thm:unique} and Proposition~\ref{prop:targets} give pairs with a unique equilibrium at every policy, and Proposition~\ref{prop:selection} isolates the part of the disagreement due to equilibrium selection alone.
+\item The same construction gives the least cost of pilots and audits that guarantees a prediction tolerance uniformly over all data the tried policies could have produced, and letting purchases respond to earlier findings does not lower that worst-case cost (Theorem~\ref{thm:design}); choosing audits encodes a knapsack problem (Proposition~\ref{prop:knapsack}).
+\item With a binary adoption decision, the known minimax-regret result of Manski (2007, 2009) applies: the worst regret is at most half the width of the attainable gains for a deterministic choice and one quarter for a lottery, and the two economies above attain both when the outside option is at the midpoint (Theorem~\ref{thm:regret} and Proposition~\ref{prop:binary}).
+\end{enumerate}
+Extensions treat signed interactions with a known interaction matrix (Propositions~\ref{prop:signed} and~\ref{prop:closed}), audits made only on a grid (Proposition~\ref{prop:probe}) and finite dynamic games (Proposition~\ref{prop:dynamic}).
+
+One answer in numbers comes from a two-firm example (Section~\ref{sec:example}). Historical output and prices are known exactly. Two compatible economies predict average capacity use of $3/16$ and $13/16$. No single forecast can guarantee an error below $5/16$. Auditing both spillover schedules cuts the worst error, over everything the audits could reveal, to $7/32$. Every economy in this example has a unique equilibrium: every best-response map of the example is a contraction with constant $3/4$.
+
+These are results for a specified class of games. They do not solve prediction for arbitrary economies with endogenous information, political changes or state transitions. The signed-interaction extension has a more limited range: the interaction matrix must be known, and the closed form holds only at short distances.
+
+Earlier work overlaps with parts of these results. Bounding equilibrium outcomes by piecewise-linear and mixed-integer programs is due to Reguant and Pareschi (2023), and finite linear tests of Nash play with unknown costs go back to Carvajal, Deb, Fenske and Quah (2013); Theorem~\ref{thm:test} applies these tools to the present class. Least and greatest equilibria and the jump between them in saturated linear networks are in Massai, Como and Fagnani (2022), which overlaps the zero-distance quadratic case of Proposition~\ref{prop:selection}; the regret values are Manski's; the argument of Section~\ref{sec:adjustment} is that of Kennan (2001). McKay and Wolf (2023) show when responses to policy shocks identify policy counterfactuals in linear economies with unique equilibria. What this paper adds is the sharp width that separates audited from unaudited spillover schedules, the pair of economies that attains it at all untried policies, and the resulting worst-case cost of pilots and audits. Section~\ref{sec:earlier} gives the comparisons.
+
+Section~\ref{sec:model} sets out the model. Sections~\ref{sec:test} and~\ref{sec:local} give the finite test, local identification and examples, Sections~\ref{sec:frontier} to~\ref{sec:known} the sharp bound, uniqueness and the role of selection, and Sections~\ref{sec:design} to~\ref{sec:example} experiments, regret and the two-firm example. Sections~\ref{sec:subst} to~\ref{sec:dynamic} give extensions, Section~\ref{sec:earlier} relates the results to earlier work and Section~\ref{sec:open} states what is proved and what remains open.
+
+\section{What is observed and what can change}\label{sec:model}
+
+A policy $p$ is a publicly announced rule in a metric space $(\mathcal{P},\delta)$. For example, a rule specifies next year's subsidy at each possible state. One distance is the largest absolute payment difference over states. A nonempty set $H$ of rules has been tried; it is finite unless stated otherwise. The target $t$ is outside $H$ unless stated otherwise. Write $r=\inf_{h\in H}\delta(t,h)$; for finite $H$ and $t\notin H$ we have $r>0$, and $r=0$ with $t\notin H$ occurs only when $t$ is a limit point of an infinite $H$.
+
+There are $n$ players. Player $i$ chooses capacity $x_i\in[0,1]$ to maximize
+\begin{equation}\label{eq:payoff}
+x_iq_i(p,x_{-i})-C_i(x_i),\qquad q_i=b_i(p)+\sum_{e\in E_i}F_e(a_e^\top x).
+\end{equation}
+The $E_i$ are finite disjoint channel sets with independently variable schedules. Each known exposure vector $a_e\ge0$ sums to one and has $a_{ei}=0$ for $e\in E_i$. It can describe a single supplier or an index of customers. A positive price spillover makes investments strategic complements. The following restrictions persist across rules.
+
+\begin{assumption}[Costs]\label{as:cost}
+Marginal cost $c_i=C_i'$ is continuous, $C_i(0)=c_i(0)=0$, and $m_i(v-u)\le c_i(v)-c_i(u)\le M_i(v-u)$ for $0\le u\le v\le1$, with $0<m_i\le M_i<\infty$.
+\end{assumption}
+
+\begin{assumption}[Direct returns]\label{as:returns}
+The direct expected return satisfies $|b_i(p)-b_i(p')|\le L_i\delta(p,p')$, $0\le L_i<\infty$. All games are complete information. Beliefs about others' actions are correct in equilibrium. No equilibrium outcome is assumed Lipschitz.
+\end{assumption}
+
+\begin{assumption}[Spillovers]\label{as:spill}
+Each $F_e$ is continuous, $F_e(1/2)=0$, and $0\le F_e(v)-F_e(u)\le\omega_e(v-u)$ for $v\ge u$. Each known modulus $\omega_e$ is continuous, nondecreasing, concave and zero at zero. For linear programming take finitely many linear pieces. An audit reveals a whole schedule, taken polygonal for that computation. The theoretical frontier permits general continuous moduli and profiles.
+\end{assumption}
+
+The zero of each spillover fixes the intercept convention. The zero of marginal cost is a substantive restriction given observed prices. Costs, incentives and spillovers are otherwise unknown. The structural model $\theta$ includes these common functions and a deterministic selector $s(p)$ of a pure Nash equilibrium. Unless restricted explicitly, distinct rules may select separately. Repeated observations of a rule use the same selection.
+
+\paragraph{Existence.} The unique best response to price $q$ is $B_i(q)$, the inverse of $c_i$ clipped to $[0,1]$. It is continuous, nondecreasing and $1/m_i$-Lipschitz by the lower secant bound. Iteration of $B(q(p,x))$ from zero increases to the least equilibrium by continuity and comparison with any fixed point. Starting at one gives the greatest.
+
+The population law $P(\theta,p)$ is a point mass at $(s(p),q(p,s(p)))$. Evidence $D$ includes these laws on $H$ and any audited schedules. Let $\Theta(D)$ be the compatible models, $I(D,t)=\{g(\theta,t):\theta\in\Theta(D)\}$ and $\Delta(D,t)=\diam I(D,t)$. We use $g=x$ in the sup norm or $g=w^\top x$, $w\ge0$, $\sum w_i=1$, in absolute distance.
+
+\section{An exact test with finitely many programs}\label{sec:test}
+
+Use one row per distinct rule $p$ in the history and in a finite list of query rules. Assign variables $x_i^p,q_i^p,b_i^p,d_i^p$ for actions, prices, direct returns and marginal costs. Fix the observed entries. Put $y_e^p=a_e^\top x^p$, introduce $f_e^p$, and impose
+\begin{equation}\label{eq:price}
+q_i^p=b_i^p+\sum_{e\in E_i}f_e^p,\qquad |b_i^p-b_i^{p'}|\le L_i\delta(p,p').
+\end{equation}
+For each player order the knots $(x_i^p,d_i^p)$, including $(0,0)$. Between ordered knots impose the two marginal cost secant inequalities of Assumption~\ref{as:cost}. For each channel order $(y_e^p,f_e^p)$ including $(1/2,0)$. For \emph{all} ordered pairs impose
+\begin{equation}\label{eq:pairs}
+0\le f'-f\le\omega_e(y'-y).
+\end{equation}
+Use each affine upper piece of the concave modulus. For measured schedules instead require membership in their graphs by enumerating segments. Check measured schedules themselves against the class. At every row impose the union
+\begin{equation}\label{eq:union}
+\{x_i^p=0,\ q_i^p\le d_i^p\}\ \cup\ \{0\le x_i^p\le1,\ q_i^p=d_i^p\}\ \cup\ \{x_i^p=1,\ q_i^p\ge d_i^p\}.
+\end{equation}
+Orders are non-strict. Ties in an order force equal values automatically, through \eqref{eq:pairs} and the secant inequalities at zero length.
+
+\begin{theorem}[An exact finite test]\label{thm:test}
+Assume the moduli $\omega_e$ and the audited schedules are piecewise linear, the history and the list of query rules are finite, and selection is unrestricted. Call a branch a choice, for every player, of an order of the cost knots $(x_i^p,d_i^p)$ together with $(0,0)$, for every channel of an order of the knots $(y_e^p,f_e^p)$ together with $(1/2,0)$ (and of a segment of the revealed graph for each knot of an audited channel), and for every row and player of one of the three sets in \eqref{eq:union}. In each branch the constraints \eqref{eq:price}, the secant inequalities, \eqref{eq:pairs} for all ordered pairs and the chosen sets of \eqref{eq:union} are linear and define a compact polytope. The evidence is consistent with the class if and only if some branch is nonempty, and the set of joint action vectors at the query rules over all compatible models is the union over branches of the projections of these polytopes. A linear scalar target is point identified if and only if some branch is nonempty and the smallest minimum and the largest maximum over the nonempty branches coincide.
+\end{theorem}
+
+The proof rests on an interpolation lemma.
+
+\begin{lemma}[Interpolation of a schedule from its knots]\label{lem:interp}
+Let $\omega$ be continuous, nondecreasing, concave and zero at zero, and let knots $y_0\le\dots\le y_K$ in $[0,1]$ carry values $f_0,\dots,f_K$ with $0\le f_l-f_k\le\omega(y_l-y_k)$ for all $k<l$. Then the linear interpolant $F$ of the knots, constant to the left of $y_0$ and to the right of $y_K$, satisfies $0\le F(v)-F(u)\le\omega(v-u)$ for all $0\le u\le v\le1$.
+\end{lemma}
+
+\begin{proof}
+Monotonicity is clear. Within one segment of length $\ell$, the increment over a length $h\le\ell$ is $(h/\ell)(f_{k+1}-f_k)\le(h/\ell)\omega(\ell)\le\omega(h)$, since concavity and $\omega(0)=0$ give $\omega(h)\ge(h/\ell)\omega(\ell)$ for $0\le h\le\ell$. For $u$ in a segment $[y_a,y_{a+1}]$ and $v$ in a later segment $[y_b,y_{b+1}]$, $a<b$, write $u$ and $v$ as convex combinations of their segment endpoints. Every endpoint of the left segment precedes every endpoint of the right one, so $F(v)-F(u)$ is the average, with product weights, of the four differences $f_l-f_k$ with $y_k\le y_l$, each at most $\omega(y_l-y_k)$; concavity (Jensen's inequality) bounds the average by $\omega(v-u)$. Constant tails only enlarge the allowable distance: for $u<y_0\le v$, $F(v)-F(u)=F(v)-F(y_0)\le\omega(v-y_0)\le\omega(v-u)$, and similarly at the right end.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+Necessity follows by evaluating the primitives and the optimality conditions: in a compatible model put $d=c_i(x)$, $f=F_e(y)$ and $b=b_i(p)$; every constraint is a defining property of the class or a best-response condition. For sufficiency, interpolate each marginal cost linearly, extend past its last knot with slope $m_i$, and integrate; all slopes stay in $[m_i,M_i]$ and $c_i(0)=0$. Interpolate each unmeasured schedule linearly with constant tails; by Lemma~\ref{lem:interp} it belongs to the class. This also checks an audited polygonal schedule using only its knots and endpoints.
+
+\emph{Constructing the economies.} Extend direct returns to the policy space via
+\begin{equation}\label{eq:extend}
+b_i(p)=\min_{k\ \text{sampled}}\{b_i^k+L_i\delta(p,k)\}.
+\end{equation}
+The triangle inequality gives the required Lipschitz property and \eqref{eq:price} gives interpolation. Conditions \eqref{eq:payoff} and \eqref{eq:union} make every proposed row an equilibrium. Select that row there and the least equilibrium elsewhere. This produces a single economy for all queries. Histories anchor the $b_i$ through bounded $F_e$ (each $|F_e|\le\omega_e(1/2)$) and fixed prices, and $b_i$ at a query row is within $L_i\delta$ of its historical values. All relevant variables are therefore bounded for finite rows. Each branch is closed, so it is a compact polytope and endpoints are attained. A failed equality test returns two optimizing economies by this construction. An empty historical system rejects the class and has no identification diameter.
+\end{proof}
+
+Further linear restrictions on direct returns can be added to every program, provided every finite set of sampled values that satisfies them extends to a function of the restricted class; this has to be shown for each such restriction.
+
+\section{Local identification and examples}\label{sec:local}
+
+\paragraph{Local and global.} The projection is a finite union of polytopes. A scalar is locally unique near a feasible row vector of variables exactly when it is constant on every branch containing that point. Other closed branches have positive distance from the point, and a differing value on any containing branch gives nearby differences by a line segment. Global identification tests every branch. This is local identification in the finite representation. It need not describe a topology on selectors. With known $c_i(x)=x$, $b_i=1/2$ and $F_{ij}(v)=2(v-1/2)$ for two reciprocal links, the only equilibria are $(0,0)$, $(1/2,1/2)$, $(1,1)$. Monotonicity forces equal coordinates. Each is isolated although global selection is unresolved.
+
+\paragraph{One history versus several.} A single anchor bounds each direct return at distance $r$. Additional histories can pin it down. Without spillovers let $c(x)=x$, $L=1$, $b(0)=1/4$ and $b(1/2)=3/4$. The sole anchor at zero permits $x(1/4)\in[0,1/2]$. Together the anchors force $x(1/4)=1/2$. A known schedule or an additional restriction can thus matter even when $r$ does not change.
+
+\subsection{The adversarial test with one changed incentive}\label{sec:adversarial}
+
+Let $c_i(x)=x$, $b=(1/2+p,1/2)$, $F_{21}(v)=(v-1/2)/2$ and $F_{12}(v)=\alpha(v-1/2)_+$, $\alpha\in\{0,1\}$. For $p=-1/4,-1/8,0$, both economies have $x=q=(1/2+p,1/2+p/2)$. At $p=1/8$ only firm 1's subsidy changes. The two outcomes are
+\[
+(5/8,9/16)\quad\text{and}\quad(3/4,5/8).
+\]
+Indeed $x_1-1/2=p/(1-\alpha/2)$ and $x_2-1/2=(x_1-1/2)/2$ at the target. Both are interior, and two best-response steps contract by at most $1/2$. Every selection rule agrees. A controlled exposure of $9/16$ measures spillovers $0$ versus $1/16$ without observing the target equilibrium. The isolated-equilibrium example above supplies the opposite case with identical primitives and different selectors.
+
+\paragraph{Forecast error.} In any metric the best single forecast has worst error at least $\Delta/2$ by the triangle inequality. In $\mathbb{R}$ and ambient $\ell_\infty^n$ the coordinate midranges attain it. Outside $\mathbb{R}$ and $\ell_\infty^n$ even the best unrestricted forecast can cost more than $\Delta/2$: the three vertices of a unit equilateral triangle have Euclidean diameter $1$ and Euclidean radius $1/\sqrt3>1/2$. A forecast restricted to feasible equilibria can cost more still: for $I=\{0,1\}\subset\mathbb{R}$ it costs $1=\Delta$.
+
+\section{A sharp bound on disagreement}\label{sec:frontier}
+
+Let $A$ be the set of audited channels. Their schedules are observed, so both candidate economies must use the same schedule on each such channel. The outer worst case ranges over possible schedules revealed by the audits as well as over historical actions and prices. Write $\mathcal{D}(H,A)$ for all evidence generated under these restrictions. Define
+\begin{equation}\label{eq:T}
+\psi_e^A(\ell)=\begin{cases}\omega_e(\ell) & e\in A,\\ 2\omega_e(\ell/2) & e\notin A,\end{cases}\qquad
+T_{r,A}(v)_i=\min\left\{1,\ \frac{2L_ir+\sum_{e\in E_i}\psi_e^A(a_e^\top v)}{m_i}\right\}.
+\end{equation}
+Let $u=u(r,A)$ be the greatest fixed point of $T_{r,A}$ in $[0,1]^n$. Iteration from $\one$ decreases to it. Monotonicity and continuity imply that the limit dominates every $v\le T_{r,A}(v)$ by induction. For polygonal moduli, maximize $\sum_iv_i$ subject to $0\le v\le\one$, $m_iv_i\le2L_ir+\sum_{e\in E_i}z_e$ and $0\le z_e\le\psi_e^A(a_e^\top v)$, using every affine upper piece. This one linear program returns $u$. Indeed its feasible set in $v$ is $\{v\in[0,1]^n:v\le T_{r,A}(v)\}$, every element of which is below $u$, and $u$ belongs to it; so $u$ is the unique maximizer.
+
+\begin{theorem}[Sharp bound on disagreement]\label{thm:frontier}
+Let $t\notin H$, $r=\inf_{h\in H}\delta(t,h)$ and $u=u(r,A)$. If two models are compatible with the same evidence $D\in\mathcal D(H,A)$, and $x$, $x'$ are equilibria of the two models at $t$, then $|x_i-x'_i|\le u_i$ for every $i$. Conversely, there are one dataset $D^\star\in\mathcal D(H,A)$ and two models compatible with it whose selected equilibria satisfy $x(p)-x'(p)=u(\dist(p,H),A)$ at every rule $p\notin H$. Consequently
+\begin{gather*}
+\max_{D\in\mathcal D(H,A)}\Delta(D,t)=w^\top u\quad\text{for } g=w^\top x,\\
+\max_{D\in\mathcal D(H,A)}\Delta(D,t)=\|u\|_\infty\quad\text{for } g=x \text{ in the sup norm.}
+\end{gather*}
+If $t\in H$ the diameter is zero.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.} Fix any history $h$ with common profile $z$, and call the target predictions $x,y$; they may be any equilibria of the two models at $t$, not only the selected ones, since the argument does not use selection at $t$. Define the largest rise $a_i^+=\max(0,x_i-z_i,y_i-z_i)$, the largest fall $a_i^-=\max(0,z_i-x_i,z_i-y_i)$, and $v=a^++a^-$. Thus $|x-y|\le v\le\one$.
+
+Consider a rise, in the model that achieves it. The higher action is positive, so its price is at least its marginal cost. The old action is below one, so its price is at most its marginal cost. Comparing prices \emph{within that model} gives, with $z_e=a_e^\top z$ and $h_e^\pm=a_e^\top a^\pm$,
+\begin{equation}\label{eq:rise}
+m_ia_i^+\le L_i\delta(t,h)+\sum_{e\in E_i}[F_e^+(z_e+h_e^+)-F_e^+(z_e)].
+\end{equation}
+Nonnegative exposure weights and monotonicity justify the upper evaluation. The inequality holds trivially at zero rise. For a fall the same reasoning gives the other increment $F_e^-(z_e)-F_e^-(z_e-h_e^-)$. The two comparisons may use different economies.
+
+For an audited channel the increments telescope and sum to at most $\omega_e(h_e^++h_e^-)$. For an unaudited channel they sum to at most
+\[
+\omega_e(h_e^+)+\omega_e(h_e^-)\le2\omega_e((h_e^++h_e^-)/2).
+\]
+Thus $v\le T_{\delta(t,h),A}(v)$. Use a nearest history. If the infimum is not attained, choose a sequence approaching it and take a convergent subsequence of the bounded vectors $v$. The limit still dominates $|x-y|$ and is below its image at $r$. This proves the bound, even for infinite histories when the target is a limit point.
+
+\emph{Matching lower bound.} For an exposure $\xi\in[0,1]$ write $s=\xi-1/2$, and take $\sigma=+1$ or $-1$. In both economies set $c_i(x)=m_ix$. Use
+\begin{equation}\label{eq:witness}
+\begin{aligned}
+b_i^\sigma(p)&=m_i/2+\sigma L_i\dist(p,H),\\
+F_e^\sigma(\xi)&=\begin{cases}\tfrac12\sgn(s)\,\omega_e(2|s|) & e\in A,\\ \sigma\omega_e((\sigma s)_+) & e\notin A.\end{cases}
+\end{aligned}
+\end{equation}
+The schedules of audited channels do not depend on $\sigma$, so an audit cannot separate the two models. Distance to a set is 1-Lipschitz. Concavity and the zero intercept imply subadditivity on the unit interval by comparing both terms to the chord at their sum. Thus the one-sided profiles obey their moduli. For the centered profile, same-side increments of length $\ell$ are bounded by $\omega_e(2\ell)/2\le\omega_e(\ell)$. Across zero the bound follows by averaging $\omega_e(2|s_1|)$ and $\omega_e(2|s_2|)$ and applying concavity.
+
+At every historical rule, select $x=\one/2$. All prices are $m_i/2$, and the audited schedules agree. At any other $p$ put $v=u(\dist(p,H),A)$. Then
+\begin{equation}\label{eq:witnessx}
+x^\sigma(p)=(\one+\sigma v)/2.
+\end{equation}
+Indeed $F_e^\sigma(a_e^\top x^\sigma)=\sigma\psi_e^A(a_e^\top v)/2$. Substitution into the clipped inverse cost gives \eqref{eq:witnessx} exactly, including saturated coordinates. This constructs whole functions and selections at once. It proves Theorem~\ref{thm:frontier}.
+\end{proof}
+
+\paragraph{Why the distinction matters.} A measured schedule must accommodate movement in both directions under one bound on its total variation over an interval. Two unmeasured schedules can each spend that allowance on one side. With a linear modulus the distinction disappears. A particular audit may still be informative for a particular dataset.
+
+\paragraph{Scope of sharpness.} The outer bound need not be sharp for the history in hand. For instance, the two anchors in Section~\ref{sec:local} force one answer even though the outer bound is positive. Conditional sharpness comes from Theorem~\ref{thm:test}.
+
+\section{Unique equilibrium and the full outcome range}\label{sec:unique}
+
+\begin{theorem}[Unique equilibria and the full range]\label{thm:unique}
+Fix one target $t\notin H$ and audit set. If $r>0$ and all $L_i>0$, the full bound in Theorem~\ref{thm:frontier} is attainable with a unique equilibrium at every rule. More generally, with unrestricted selection, one common dataset admits the entire line $(\one+\tau u)/2$, $-1\le\tau\le1$, at the target; this includes the case $r=0$ in which $t\notin H$ is a limit point of an infinite history.
+\end{theorem}
+
+\begin{proof}
+Put $d_e=a_e^\top u$, $S_i=\sum_{e\in E_i}\psi_e^A(d_e)$ and $k_i=\min(2L_ir,m_iu_i)$. Scale all incoming channels at row $i$ by $\lambda_i=(m_iu_i-k_i)/S_i$ if $S_i>0$, otherwise zero; a channel $e\in E_i$ uses the factor $\lambda_i$ of its owner $i$, which is well defined because the $E_i$ are disjoint. Equation~\eqref{eq:T} gives $0\le\lambda_i\le1$ and $\lambda_iS_i+k_i=m_iu_i$.
+
+For $d_e>0$ use slope $\lambda_i\psi_e^A(d_e)/d_e$ on the interval centered at $1/2$ of length $d_e$ if audited. If unaudited, use this slope on only the right half for $\tau\ge0$, or only the left for $\tau<0$. Set all other slopes to zero, anchor at $1/2$, and use zero for $d_e=0$. Before scaling, these are chords of height $\omega_e(\ell)$ over the active length $\ell$. The increment on an interval of length $\kappa$ is at most $\omega_e(\ell)\min(1,\kappa/\ell)\le\omega_e(\kappa)$.
+
+Take quadratic costs as in the proof of Theorem~\ref{thm:frontier}, $c_i(x)=m_ix$. Set $b_i=m_i/2+\tau k_i\dist(p,H)/(2r)$ for $r>0$, and $b_i=m_i/2$ otherwise. Historical actions and prices remain centered. At the target the change in price is $\tau(k_i+\lambda_iS_i)/2$, proving the line claim. For strictly positive $L_ir$, all $u_i>0$, so $d_e>0$ for every channel because $a_e\ge0$ sums to one, and the best-response map contracts in $\|z\|_u=\max_i|z_i|/u_i$ with constant at most $\max_i\lambda_iS_i/(m_iu_i)<1$. This proves uniqueness. The chords depend on the target and audit set.
+\end{proof}
+
+\subsection{Three distinct meanings of full ambiguity}\label{sec:fullambiguity}
+
+With strictly positive weights the whole scalar interval $[0,1]$ is feasible at one dataset exactly when $u=\one$, equivalently $2L_ir+\sum_e\psi_e^A(1)\ge m_i$ in every row (sum over $E_i$). Sup norm diameter one requires just one saturated coordinate.
+
+The whole cube is feasible at one dataset exactly when $2L_ir\ge m_i$ for every $i$. Indeed, compare the corner with only $i$ active to a historical $z$. No other player's spillover can help the rise: since $a_{ei}=0$ for $e\in E_i$, every exposure of player $i$'s channels at that corner is $0\le z_e$. So $m_i(1-z_i)\le L_i\delta(t,h)$. The opposite corner similarly gives $m_iz_i\le L_i\delta(t,h)$. Add and take the infimum. Conversely zero spillovers and centered history allow every desired coordinate by linear distance shifts capped at the target distance. Strong feedback can therefore permit both extreme aggregates while excluding mixed corners.
+
+\section{What selection alone can explain}\label{sec:selection}
+
+\begin{proposition}[Disagreement due to selection alone]\label{prop:selection}
+Hold all primitives fixed within a pair, including the information structure and direct returns. Correct beliefs about actions can differ across equilibria. The largest disagreement due solely to the choice of equilibrium, over primitives and feasible histories at an unobserved rule, is $w^\top u(0,E)$, or $\|u(0,E)\|_\infty$ in the sup norm, where $E$ is the set of all channels. For fixed primitives it is the difference between weighted greatest and least equilibria.
+\end{proposition}
+
+\begin{proof}
+The second claim follows from the bounding iterations in Section~\ref{sec:model}: all equilibria lie between the least and the greatest one, and $w\ge0$. For two equilibria of a single game set $v=|x-y|$. Comparing best responses, a positive change in player $i$'s action requires a price increase of at least $m_iv_i$. Each channel contributes at most $\omega_e(a_e^\top v)$ because inputs change by at most $a_e^\top v$. Interchange $x,y$ for a fall. Hence $v\le T_{0,E}(v)$, and $v\le u(0,E)$. Use \eqref{eq:witness} with all channels shared and $b_i=m_i/2$ constant to attain the bound, changing selection only at the target: then $\one/2$ and $(\one\pm u(0,E))/2$ are equilibria at every rule. For given finite data, Theorem~\ref{thm:test} also computes the largest such spread by pooling the costs, schedules and direct returns for two target rows while permitting different equilibrium actions.
+\end{proof}
+
+\subsection{Vanishing distance can leave a positive error}\label{sec:vanishing}
+
+For moduli with a finite initial slope $\omega_e'(0+)$ put
+\[
+J_{ij}=\frac1{m_i}\sum_{e\in E_i}\omega_e'(0+)a_{ej}.
+\]
+The matrix is the same whether a channel is audited or not, since $2\omega_e(\ell/2)$ and $\omega_e(\ell)$ have the same slope at zero. Write $\rho(J)$ for its spectral radius.
+
+\begin{proposition}[Width at vanishing distance]\label{prop:vanish}
+(i) As $r\downarrow0$ the vector $u(r,A)$ decreases to $u(0,A)$. (ii) If every modulus has finitely many linear pieces, then $u(0,A)\ne0$ exactly when $\rho(J)\ge1$. (iii) If every modulus has finitely many linear pieces and $\rho(J)<1$, then $u(r,A)=2r(I-J)^{-1}(L_i/m_i)_i$ for all sufficiently small $r>0$.
+\end{proposition}
+
+\begin{proof}
+(i) $u(r,A)$ is nondecreasing in $r$ because $T_{r,A}$ is. Its limit $\bar u\ge u(0,A)$ as $r\downarrow0$ is a fixed point of $T_{0,A}$ because $T_{r,A}(v)$ is jointly continuous in $(r,v)$, so $\bar u\le u(0,A)$ by maximality of the greatest fixed point. (ii) Concavity gives $\psi_e^A(\ell)\le\omega_e'(0+)\ell$, so $T_{0,A}(v)\le Jv$; if $\rho(J)<1$ and $v\le T_{0,A}(v)$, then $v\le J^kv\to0$, so iteration forces $v=0$. Otherwise a small multiple of a nonnegative Perron vector $\varphi$, $J\varphi=\rho(J)\varphi$, is below its image, because every relevant modulus is linear near zero and nothing is clipped: $T_{0,A}(\epsilon\varphi)=\epsilon J\varphi\ge\epsilon\varphi$, so $u(0,A)\ge\epsilon\varphi\ne0$. (iii) From $u=T_{r,A}(u)\le 2r(L_i/m_i)_i+Ju$ and $(I-J)^{-1}=\sum_kJ^k\ge0$, $u\le2r(I-J)^{-1}(L_i/m_i)_i$. This global linear upper bound tends to zero, so for small $r$ all first pieces apply and clipping is inactive, and $u=2r(L_i/m_i)_i+Ju$ exactly, which is the formula.
+\end{proof}
+
+At the critical value, smooth curvature matters. Two reciprocal links with $m_i=1$ and $\omega(h)=h-h^2/2$ admit no nonzero vector below $T_{0,A}$, by inspecting its largest coordinate, even though $\rho(J)=1$: if $v\le T_{0,A}(v)$ and $v_i=\max_jv_j>0$, then $v_i\le\psi(v_j)\le v_j\le v_i$ for the other player $j$, so $\psi(v_j)=v_j$, which forces $v_j=0$ and then $v_i\le\psi(0)=0$. For $\omega(h)=\min(2h,1/4)$ the pure selection width is $1/4$, while two unmeasured links allow $1/2$ at zero distance. In this example the width at zero distance with unmeasured links, $1/2$, is twice the pure selection width $1/4$: schedules that may differ between the two economies can each use the cap $1/4$ on its own side of the history.
+
+An observed target has zero width. A distinct limit rule can retain the floor under free selection. With a unique target equilibrium for each fixed model, any sequence of historical policies converging to this rule has actions converging to its target equilibrium by compactness and continuity. This pointwise fact does not exchange the supremum over models with the limit over finite histories.
+
+\section{When the selection rule is known}\label{sec:known}
+
+\paragraph{An exact least-equilibrium test.} Suppose a documented institution starts best responses from zero. Simply adding the first-order conditions would generally overstate ambiguity. There is still a decision procedure for the restrictions of Theorem~\ref{thm:test}: a finite Boolean combination of strict and non-strict linear inequalities in the knots, not a finite list of linear programs.
+
+At any candidate list of knots, take the following extremal completion for each unmeasured channel and each cost, always including the normalization knots $(1/2,0)$ and $(0,0)$:
+\[
+\overline{F}(y)=\min_k\{f_k+\omega((y-y_k)_+)\},\qquad \underline{c}(x)=mx+\max_k\{d_k-mx_k-(M-m)(x_k-x)_+\}.
+\]
+Keep measured profiles and the sampled $b$ unchanged. Require at each row that this completed game have no equilibrium $z\le x^p$ with $\sum_iz_i<\sum_ix_i^p$.
+
+\begin{proof}
+The directed upper bounds on $F$ and on $c(x)-mx$ obey a triangle inequality. For the former, split the positive distance into two lengths no greater than the two successive positive distances and use subadditivity: $\omega((v-y_k)_+)\le\omega((u-y_k)_+)+\omega(v-u)$ for $v\ge u$. The displayed envelopes are therefore admissible and interpolate the knots (the pairwise constraints \eqref{eq:pairs} make every other term at least the value at the knot). They respectively dominate every admissible spillover and lie below every admissible marginal cost. The resulting best-response map is pointwise greatest among the completions. It retains the proposed equilibria. If those rows were least under any completion, iteration from zero under the greatest map yields least equilibria at least that large and bounded above by those very rows. The converse follows by using the displayed completion. The excluded equilibrium is a finite existential system of piecewise linear inequalities in the knots and $z$. Projection by linear elimination, complementation and intersection give a finite Boolean test. Strict inequalities must be preserved. Reverse the envelopes and orders for greatest selection. Test for two unequal attainable values directly, as endpoints can be missing.
+\end{proof}
+
+\paragraph{Nonattainment.} With a known selection rule the endpoints of the attainable set can be missing. Take three players with known costs $c_i(x)=x$, let players 1 and 2 have the known reciprocal spillover $F(v)=v-1/2$ and player 3 no links, and select the least equilibrium. The only unknown is $\theta\in[0,1/4]$ in the direct returns $b(p)=(1/2+\theta p,\,1/2+\theta p,\,1-\theta p)$ at $p\in\{0,1\}$, a known linear restriction on returns of the kind allowed in Section~\ref{sec:test}. At $p=0$ least play is $(0,0,1)$ with prices $(0,0,1)$ for every $\theta$, so the data do not reveal $\theta$. At $p=1$ least play stays $(0,0,1)$ for $\theta=0$ and becomes $(1,1,1-\theta)$ for every $\theta>0$. Mean output at $p=1$ has the set $\{1/3\}\cup[11/12,1)$: the diameter $2/3$ is a supremum, approached as $\theta\downarrow0$ and not attained. The restriction tying $b_3$ to $b_1$ matters: if the returns are only Lipschitz with $L_i=1/4$, the same data allow $b(1)=(3/4,3/4,1)$, whose least play is $(1,1,1)$.
+
+\subsection{Several targets with unique equilibria}\label{sec:severaltargets}
+
+\begin{proposition}[Several targets with unique equilibria]\label{prop:targets}
+Fix the audit set $A$, let all $L_i>0$, and take finitely many targets outside $H$ whose smallest distance to $H$ is $r_0>0$. There are one dataset in $\mathcal D(H,A)$ and two models compatible with it, each with a unique equilibrium at every rule, whose equilibria at every target $t$ of the list are $(\one\pm u(\dist(t,H),A))/2$.
+\end{proposition}
+
+\begin{proof}
+Construct the chords of the proof of Theorem~\ref{thm:unique} at $u_0=u(r_0,A)$; $u_0>0$ because $L_ir_0>0$, so every $d_e=a_e^\top u_0$ is positive. Beyond the chords continue each active side with the corresponding profile \eqref{eq:witness} multiplied by $\lambda_i$. Concavity keeps slopes below the chord slope. On each active side this replaces the initial part of the modulus by its chord, a smaller concave modulus that is zero at zero. Hence the increment tests in the proof of Theorem~\ref{thm:frontier} and the contraction bound in the proof of Theorem~\ref{thm:unique} still hold: all slopes are at most $\lambda_i\psi_e^A(d_e)/d_e$, and the best-response map contracts with constant $\max_i\lambda_iS_i/(m_iu_{0i})<1$ in the norm $\max_i|z_i|/u_{0i}$ at every rule. Use $b^\sigma$ from \eqref{eq:witness}. At any larger distance $r\ge r_0$ all relevant exposures are at or beyond the chords, since $u$ is nondecreasing, so $F_e^\sigma=\sigma\lambda_i\psi_e^A(a_e^\top u(r,A))/2$ there. If $\lambda_i=1$ the price equation is exactly \eqref{eq:T}, so $x_i=(1+\sigma u_i(r,A))/2$. A row with $S_i>0$ scaled below one was already saturated at $r_0$ (an unsaturated row has $m_iu_{0i}=2L_ir_0+S_i$, hence $k_i=2L_ir_0$ and $\lambda_i=1$) and stays saturated: $2L_ir+\lambda_i\sum_e\psi_e^A(a_e^\top u(r,A))\ge k_i+\lambda_iS_i=m_iu_{0i}=m_i$. If $S_i=0$, all its moduli vanish on $[0,d_e]$ and hence everywhere (concave, nonnegative, zero at zero), since every initial exposure width is positive, and the row matches \eqref{eq:T}. The same two unique-equilibrium worlds therefore work at all these targets. The construction uses the final audit set.
+\end{proof}
+
+\section{What information is worth buying}\label{sec:design}
+
+Fix a finite menu before seeing new outcomes. Include any initial audits in $A$ at zero cost. A pilot at $p\notin H$ reveals the exact selected profile and prices. A technology audit reveals one $F_e$ from engineering records. All targets are excluded from the pilots. Experiments have nonnegative additive costs. They neither change primitives nor switch the equilibrium used at a previously sampled policy. A design $(P,A)$ buys pilot sites $P$ and channels $A$. After report $y$ let $I(D,P,A,y,t)$ contain forecasts from all models matching both $D$ and $y$.
+
+\paragraph{Conditional answer.} For polygonal inputs, fixed $D$ and nonadaptive purchases define $B_D(P,A)$ as the largest diameter over feasible reports. The exact cost for tolerance $\eta$ is
+\begin{equation}\label{eq:cost}
+C_D^*(\eta)=\min_{P,A}\{C(P,A):B_D(P,A)\le\eta\},\qquad\min\varnothing=+\infty.
+\end{equation}
+To compute $B_D$, run two copies of the programs of Theorem~\ref{thm:test} with equal pilot actions and prices. For every newly audited channel pool the two lists of knots and impose \eqref{eq:pairs} across the pooled list. A shared interpolant exists exactly then, by Lemma~\ref{lem:interp}. Maximize the target difference. This eliminates the continuum of reports. Equivalently, $B_D(P,A)\le\eta$ exactly when every two compatible economies whose forecasts differ by more than $\eta$ produce different reports under $(P,A)$.
+
+\begin{theorem}[Uniform design]\label{thm:design}
+For nonnegative normalized target weights $w_t$, define $d_t(P,A)=w_t^\top u(\dist(t,H\cup P),A)$ for targets $t$ outside $H\cup P$. Say that a design guarantees tolerances $\eta_t$ if, when it stops, the set of forecasts at $t$ of all models matching the initial evidence and every report on that path has diameter at most $\eta_t$, for every target $t$ on every path. Over all initial histories and all deterministic adaptive designs from a finite menu, the least worst-path cost of a design that guarantees the tolerances $\eta_t$ equals
+\begin{equation}\label{eq:design}
+\min_{P,A}\{C(P,A):d_t(P,A)\le\eta_t\ \text{for every }t\}.
+\end{equation}
+\end{theorem}
+Unit costs give exact experiment counts. Counting only pilots with the other purchases fixed gives a policy cover problem. For one target at most one extra pilot is needed in \eqref{eq:design}, since only the closest site affects the bound.
+
+\begin{proof}
+Any fixed qualifying set works by Theorem~\ref{thm:frontier}: whatever is observed, the data lie in $\mathcal D(H\cup P,A)$ and the diameter is at most $d_t\le\eta_t$. Against any adaptive rule answer every pilot and historical observation with $x_i=1/2$, $q_i=m_i/2$, and every audit with the centered schedule of \eqref{eq:witness}. This transcript is feasible. After the rule stops, use \eqref{eq:witness} with $H\cup P$ and the revealed $A$. Both worlds produce every answer along that path, and attain $d_t$ simultaneously. The stopping set must qualify in \eqref{eq:design}. Its cost bounds the worst path below. Both bounds use the same, centered, initial history, so the statement holds whether or not the design may depend on the initial history.
+\end{proof}
+
+\begin{proposition}[Choosing audits encodes knapsack]\label{prop:knapsack}
+Even when the channels form disjoint source--sink pairs, buying audits at given costs to cut the weighted width by a specified amount at least cost is the minimum-cost covering knapsack problem.
+\end{proposition}
+
+\begin{proof}
+Set $m_i=1$, $2L_ir=1$ at each source and $1/4$ at each sink. A source has no incoming channel, so its width is $1$. A single incoming $\omega(h)=\min(h,1/2)$ from its source makes a sink's width $1$ before audit, since $\psi(1)=2\omega(1/2)=1$, and $3/4$ after, since $\psi(1)=\omega(1)=1/2$. Weight sinks by item values divided by their sum, and sources by zero. The width is then $1$ minus one quarter of the audited share of value, so buying audits at item costs to cut width by a specified amount is exactly the minimum-cost value cover problem.
+\end{proof}
+
+\section{Robust policy and the value of a pilot}\label{sec:regretsec}
+
+\begin{theorem}[Exact regret of deterministic and lottery decisions]\label{thm:regret}
+For polygonal inputs and a finite policy list with welfare affine in each policy's equilibrium actions, compute the \emph{joint} welfare set $V$ by Theorem~\ref{thm:test}. Write $h_V(c)=\max_{v\in V}c^\top v$ and $e_j$ for a unit vector. The exact deterministic and lottery regrets are
+\begin{equation}\label{eq:regret}
+R^*(D)=\min_i\max_jh_V(e_j-e_i),\qquad R^*_{\mathrm{mix}}(D)=\min_{\pi\in\mathcal{S}}\max_jh_V(e_j-\pi),
+\end{equation}
+where $\mathcal{S}$ is the probability simplex. Lotteries draw an entire policy before play and agents see the draw. Policy $i$ weakly dominates $j$ if and only if $h_V(e_j-e_i)\le0$ and guarantees a strictly positive uniform gain when the inequality is strict.
+\end{theorem}
+
+\begin{proof}
+For a fixed lottery $\pi$, the model-specific oracle's advantage is $\max_j(e_j-\pi)^\top v$. Supremum over models commutes with this finite maximum. The projected set is a finite union of compact polytopes, hence one constraint per vertex and comparator gives a finite linear program for the lottery. Unit vectors give pure decisions. Separate marginal extremes need not coexist, which is why one uses a common economy in \eqref{eq:regret}.
+\end{proof}
+
+\subsection{A sharp link from information to regret}\label{sec:regret}
+
+\begin{proposition}[Regret of binary adoption decisions]\label{prop:binary}
+(i) For adoption versus an outside option let the feasible gain from adoption have minimum $\underline g$ and maximum $\bar g$, and put $a=(-\underline g)_+$ and $b=\bar g_+$. At adoption probability $\pi$ the worst regret is $\max(\pi a,(1-\pi)b)$. Pure regret is $\min(a,b)$. The optimal lottery has $\pi=b/(a+b)$ and regret $ab/(a+b)$ when $a+b>0$; otherwise either action works. In the crossing case $a+b=\bar g-\underline g$, so pure and lottery regret are at most one half and one quarter of the diameter. Otherwise both regrets are zero.
+(ii) For a single target with outside payoff $1/2$ and welfare $w^\top x$, the pair \eqref{eq:witnessx} attains both upper bounds with the diameter $w^\top u$.
+(iii) For many independent \emph{decisions} with additive benefits, weights $\gamma_t\ge0$, and a separate adoption option at each target, with outside payoff $1/2$ and welfare $w_t^\top x(t)$, the uniform optimal lottery regret after fixed purchases is
+\begin{equation}\label{eq:sumregret}
+\mathcal{R}(P,A)=\tfrac14\sum_t\gamma_td_t(P,A).
+\end{equation}
+\end{proposition}
+
+Part (i) is the minimax-regret rule of Manski (2007, 2009) for a binary choice with an interval of possible effects; parts (ii) and (iii) apply it to the identified sets of this paper.
+
+\begin{proof}
+(i) The regret of adopting with probability $\pi$ is $(1-\pi)g_+ +\pi g_-$ at gain $g$, whose maximum over $g\in[\underline g,\bar g]$ is $\max(\pi a,(1-\pi)b)$. It is minimized where the two terms are equal, at $\pi=b/(a+b)$, with value $ab/(a+b)\le(a+b)/4$; pure choices give $\min(a,b)\le(a+b)/2$. In the crossing case $a+b=\bar g-\underline g$; otherwise one of $a$, $b$ is zero. (ii) In the two worlds of \eqref{eq:witnessx} the gains are $\pm w^\top u/2$, so $a=b=w^\top u/2$, pure regret $w^\top u/2$ and lottery regret $w^\top u/4$. (iii) Sitewise endpoint mixing gives the upper bound even if model predictions are dependent: with adoption probability $\pi_t=b_t/(a_t+b_t)$ at each site the regret in any model is at most $\sum_t\gamma_ta_tb_t/(a_t+b_t)\le\frac14\sum_t\gamma_td_t$. In the two common worlds \eqref{eq:witnessx}, the gains are $\pm d_t/2$ at every site, and the average regret of any lottery is the right side of \eqref{eq:sumregret}, so at least one world costs that much. These decisions must not affect each other's equilibria. No summed pure-decision claim is needed.
+\end{proof}
+
+The transcript proof of Theorem~\ref{thm:design} also applies to worst total cost plus regret with deterministic adaptive information acquisition and terminal lotteries. Minimize $C(P,A)+\mathcal{R}(P,A)$ over fixed sets. Net improvement is positive exactly when some set costs less than the reduction in \eqref{eq:sumregret}, in common welfare units. For fixed data compare \eqref{eq:regret} before acquisition with the supremum of the optimized conditional regret across feasible reports.
+
+\section{An exact two-firm calculation}\label{sec:example}
+
+Take two reciprocal channels, $c_i(x)=x$, $L_i=1$, $H=\{0\}$, $x_i(0)=q_i(0)=1/2$, and $\omega(h)=\min(3h/4,3/16)$. The target is $t=1/8$ on the real line. Each measured schedule has the centered form in \eqref{eq:witness}. The best responses contract by $3/4$. With two identical channels the common width satisfies
+\[
+u=\min(1,2r+\min(3u/4,c)),\qquad c=3/8\text{ if neither is measured, or }3/16\text{ if both are.}
+\]
+Thus $u=\min(1,8r,2r+c)$. For one measured channel solve the two rows in \eqref{eq:T} separately. The mean and regret calculations below use the attainable endpoints against outside payoff $1/2$. The row ``One'' of Table~\ref{tab:example} is the same whichever channel is audited.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Channels measured & Lowest mean & Highest mean & Width & Lottery regret\\
+\midrule
+Neither & $3/16$ & $13/16$ & $5/8$ & $5/32$\\
+One & $63/256$ & $193/256$ & $65/128$ & $65/512$\\
+Both & $9/32$ & $23/32$ & $7/16$ & $7/64$\\
+\bottomrule
+\end{tabular}
+\caption{Mean capacity use at the target $t=1/8$ in the two-firm example.}\label{tab:example}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{mean_width_by_distance.pdf}
+\caption{The worst separation in mean capacity use as the nearest pilot moves away. The curves initially coincide. At larger distances the cap on a measured schedule reduces ambiguity. Far enough away both cases allow the entire unit interval.}\label{fig:width}
+\end{figure}
+
+\subsection{A purchase decision}\label{sec:purchase}
+
+Let each audit cost $1/50$ and a pilot at $1/16$ cost $1/25$. The pilot alone gives width $1/2$. Both audits give $7/16$ at the same cost. A tolerance of $1/2$ costs exactly $1/25$ since a single audit misses it. Across all eight subsets, a pilot plus either audit minimizes lottery regret plus cost. The width is $43/128$. Net improvement is $5/32-43/512-3/50=157/12800$. This is a uniform guarantee. The centered historical dataset also attains it on the worst transcript.
+
+\section{When actions can be strategic substitutes}\label{sec:subst}
+
+Replace spillovers in \eqref{eq:payoff} by $Gx$ with a known real matrix of zero diagonal, absorbing any centering constants into $b$. Keep the cost and policy restrictions. Best responses are continuous on the cube, so a fixed point exists by Brouwer. For any distance and finite $H$, an exact worst scalar width is available even if the feedback is not monotone. Here the interaction is known exactly: there are no moduli and no audits.
+
+\begin{proposition}[Signed interactions: the exact worst width]\label{prop:signed}
+Let the interaction matrix $G$ (zero diagonal, any signs) be known, let $H$ be finite, $t\notin H$ and $r=\dist(t,H)>0$, with costs and direct returns as in Section~\ref{sec:model} and free selection. For $w\in\mathbb R^n$ let $W(t)=\sup_{D}\sup\{w^\top(x(t)-y(t))\}$, the outer supremum over all datasets $D$ on $H$ and the inner over pairs of models compatible with $D$. Take two copies of the cost and equilibrium constraints of Theorem~\ref{thm:test} at one common free historical row $(z,q)$ and one target row each, with the price equation $q=b+Gx$ in place of \eqref{eq:price} and $|b_i^t-b_i^h|\le L_ir$ in each copy. The maximum of $w^\top(x-y)$ over the finitely many branches of this system is attained and equals $W(t)$.
+\end{proposition}
+
+\begin{proof}
+Keep a nearest history for necessity. For sufficiency copy the anchor to every historical rule and use, separately in each model, $b_i(p)=b_i^h+(b_i^t-b_i^h)\min(1,\dist(p,H)/r)$. This preserves every restriction for $r>0$. Use the cost construction of Theorem~\ref{thm:test}. Select the common action at all histories. Projecting any branch gives a closed polyhedron in the bounded action variables even if an unused corner price is unbounded. Thus the maximum is attained. This reduction works whenever all policy dependence is in these direct returns and selection is free.
+\end{proof}
+
+\subsection{An explicit formula at short distances}\label{sec:explicit}
+
+\begin{proposition}[Closed form at short distances]\label{prop:closed}
+In the setting of Proposition~\ref{prop:signed}, put $K=\diag(m)-G$ and suppose each nonempty principal minor of $K$ is positive. For $S\subseteq\{1,\dots,n\}$ put $N_S=K_{SS}^{-1}$ for nonempty $S$ and count empty expressions as zero. Then every game of the class has a unique equilibrium. Write $\Delta^*=W(t)$ for the worst width of Proposition~\ref{prop:signed}. If $2r\max_{S,i\in S}\sum_{j\in S}|(N_S)_{ij}|L_j\le1$, then
+\begin{equation}\label{eq:signed}
+\Delta^*=2r\max_S\|\diag(L_S)N_S^\top w_S\|_1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Compare a target with its nearest history. By scalar best-response secants their difference is $v=\Lambda(Gv+e)$ with $0\le\Lambda_{ii}\le1/m_i$ diagonal and $|e_i|\le L_ir$. The determinant of $I-\Lambda G$ is affine separately in each diagonal entry. At each box vertex it equals $\det K_{SS}/\prod_{i\in S}m_i>0$, or one if empty. Hence it is positive throughout, also proving equilibrium uniqueness by setting $e=0$.
+
+For fixed $e$, Cramer's rule gives a ratio of separately affine functions for $w^\top v$. Along each coordinate it is monotone or constant, so some vertex maximizes it. At that vertex $v_S=N_Se_S$, $v_{S^c}=0$. Optimize signs and double for two models. To attain it, choose quadratic costs and the maximizing $S$. Anchor its actions at $1/2$ with intercepts making those prices equal to marginal cost. Force all others to zero with sufficiently negative constant returns. Shift the active intercepts in opposite maximizing directions using the distance ramp above. The size condition keeps both targets in the cube, proving \eqref{eq:signed}.
+\end{proof}
+
+The proof uses the size condition only for a maximizing $S$, and the upper bound $\Delta^*\le2r\max_S\|\diag(L_S)N_S^\top w_S\|_1$ holds without it. The condition cannot simply be dropped from the equality: when it fails, the exact optimum of Proposition~\ref{prop:signed} can lie strictly below the right side of \eqref{eq:signed}.
+
+\section{Which mechanisms the model captures}\label{sec:mech}
+
+\subsection{Expectations and policy shocks}\label{sec:expectations}
+
+A concrete interpretation of $b_i$ is a present value $\beta_i^\top z(p)$, where $z$ lists state-contingent payments and the coefficients include an agent's discounted state probabilities. Under a common rule metric with $\|z(p)-z(p')\|_\infty\le\delta(p,p')$, a bound $\|\beta_i\|_1\le L_i$ implies the restriction in \eqref{eq:payoff}. Agents can reoptimize today when only promised future payments change. Known belief restrictions tighten the class. The distance formula is an upper bound in that subclass and need not remain attainable.
+
+Suppose exact prices and known spillovers reveal the direct returns $Z\beta_i$, with rows of $Z$ the tried payment vectors, and admissible coefficients have a feasible interior point. A target return is identified exactly when $z(t)$ is in the row span. If it is outside, perturb that point slightly in both directions along a kernel vector with nonzero target projection. If inside, a row combination gives the answer. A related question for linear policy rules, what the responses to a few policy shocks determine about a rule counterfactual whose instrument path lies outside their span, is studied in Atashbar (2026a); with only a norm bound the identified set there is an ellipsoid.
+
+If the true coefficient vector lies in the interior of the admissible set (relative to its free coordinates), identifying all rows of $Z_T\beta_i$, for several desired target rows $Z_T$, requires at least $\rank([Z;Z_T])-\rank(Z)$ additional independent scalar rows: each target row must lie in the row span of the enlarged matrix $[Z;Z_{\mathrm{new}}]$, so $\rank([Z;Z_{\mathrm{new}}])\ge\rank([Z;Z_T])$. On the boundary fewer rows can suffice; for example with $\|\beta\|_1\le1$, no data and $\beta=(1,0)$, one row $(1,0)$ identifies both coordinates. The count suffices when independent admissible off-target rows spanning those missing directions are available. Otherwise minimize over the supplied menu, possibly with no finite solution. Known equalities require restricting to the free coefficient coordinates. Return identification suffices for actions with known costs, spillovers and a unique equilibrium. Corners can make it unnecessary.
+
+\subsection{Selection under an explicit adjustment convention}\label{sec:adjustment}
+
+Suppose firms start at the legacy profile $\one/2$ and update best responses. When the first step is ordered relative to that profile, select the monotone limit. Complete the rule by choosing the least equilibrium for unordered steps. This is one common, observable convention, imposed here as a stress test. In \eqref{eq:witness} histories stay centered. Under either sign at a target, the recentered iterates $v^k=2\sigma(x^k-\one/2)$ start at zero and obey $v^{k+1}=T_{r,A}(v^k)$. If all $L_ir>0$, the least fixed point $l$ equals $u$. Indeed, $T_{r,A}(0)>0$, so $l>0$, and if $l<u$ in some coordinate, $\alpha=\min_il_i/u_i<1$ and concavity gives
+\[
+l\ge T_{r,A}(\alpha u)\ge\alpha u+(1-\alpha)T_{r,A}(0)>\alpha u
+\]
+in every coordinate, a contradiction. This is the argument of Kennan (2001) for the uniqueness of positive fixed points of increasing concave maps. Thus the simultaneous lower bounds for pilots and regret survive this known convention at positive distances. The hypothesis that all $L_ir>0$ cannot be dropped: at $r=0$, in the example of Section~\ref{sec:vanishing} with $\omega(h)=\min(2h,1/4)$, the convention selects $\one/2$ while $u$ is $1/4$ or $1/2$ in each coordinate. This argument does not impose that convention when computing the general fixed-data set.
+
+\subsection{Entry and institutions}\label{sec:entry}
+
+Zero investment is exit, and positive investment is entry without a fixed cost. An institution with a bounded review effort can be another optimizing node if its incentives obey \eqref{eq:payoff}. Endogenous rule choice by a political authority, fixed entry costs, strategic learning and history-dependent continuation values need separate restrictions. The next two extensions specify where the proof changes.
+
+\section{More informative measurements}\label{sec:measure}
+
+\subsection{Finite probes and noisy observations}\label{sec:probes}
+
+For a schedule audit implemented approximately, allow the laboratory to set exposure at grid points and measure the incremental return exactly. No target action is queried. Let $A'$ be the set of audited and probed channels, and for a probed channel $e$ with largest grid gap $h_e$ (end gaps included) put
+\[
+\chi_e(\ell)=\min\{2\omega_e(\ell/2),\ \omega_e(\ell)+2\omega_e(h_e)\}.
+\]
+
+\begin{proposition}[Audits on a grid]\label{prop:probe}
+(i) Two schedules of the class that agree on the grid of a probed channel differ nowhere by more than $\omega_e(h_e)$. (ii) Replace $\psi_e^A$ by $\chi_e$ for every probed channel in \eqref{eq:T}; the greatest fixed point of the resulting map bounds $|x(t)-x'(t)|$ for every pair of models compatible with the same data. (iii) As all grid gaps tend to zero, this greatest fixed point converges to $u(r,A')$, which remains a lower bound for the worst width. (iv) Suppose every modulus $\omega_e$ has a finite initial slope $\omega_e'(0+)$, for example finitely many linear pieces, so that $J$ of Section~\ref{sec:vanishing} is defined, and $\rho(J)<1$. Let $u^*=u(r,A')$ and let $u_N$ be the greatest fixed point with all probed grids of spacing $1/N$. Then
+\[
+0\le u_N-u^*\le (I-J)^{-1}\Bigl(\tfrac{2}{m_i}\textstyle\sum_{e\in E_i \text{ probed}}\omega_e(1/N)\Bigr)_i .
+\]
+\end{proposition}
+
+\begin{proof}
+(i) Their difference anywhere is at most $\omega_e(h_e)$ since both lie between the adjacent measured levels, or, in an end cell, within $\omega_e(h_e)$ below or above the single adjacent level. (ii) In the upper bound in the proof of Theorem~\ref{thm:frontier}, the two schedules agree at neither endpoint in general. Replace the rising schedule at the upper endpoint and the historical input by the falling schedule, losing at most $2\omega_e(h_e)$. Thus the contribution is at most $\chi_e(v_e)$ with $v_e=a_e^\top v$; the bound $2\omega_e(v_e/2)$ for unaudited channels always holds. The resulting greatest fixed point is an upper bound. (iii) As the gaps tend to zero, $\chi_e$ tends to $\omega_e$ uniformly, since $\omega_e(\ell)\le2\omega_e(\ell/2)$ by concavity. Every limit point of the greatest fixed points is a fixed point of $T_{r,A'}$ and lies above $u(r,A')$, hence equals it, by continuity and compactness; nested grids give a monotone decrease but are not needed, and the convergence can be slow. The shared-schedule economies \eqref{eq:witness} agree on every grid, so the lower bound $u(r,A')$ always applies. (iv) The map $\min(1,\cdot)$ is nondecreasing and $1$-Lipschitz, $\omega_e(s+h)-\omega_e(s)\le\omega_e(h)\le\omega_e'(0+)h$ for $s,h\ge0$, and the probe term is at most $\omega_e(h)+2\omega_e(1/N)$; hence $\zeta=u_N-u^*\ge0$ satisfies $\zeta\le J\zeta+\kappa$ with $\kappa$ the vector in the display, and $(I-J)^{-1}=\sum_{k\ge0}J^k\ge0$ gives the bound. Channels that are not probed contribute nothing to the vector in the display, since they have the same term in both maps; their increments are bounded through $J$.
+\end{proof}
+
+The bound in (iv) gives a sufficient finite count for any positive accuracy slack.
+
+If a probe instead reports an independent binary signal whose success probability is strictly between zero and one in every admissible model, every finite outcome string remains feasible for every model. The number needed for a strict improvement under an every-realization guarantee is infinite. The same holds along a finite adaptive tree. Under a confidence criterion a different answer applies. For instance, normalize each of $K$ measured returns into a Bernoulli mean in $[0,1]$. Hoeffding's inequality and a union bound give simultaneous error at most $\epsilon$ with probability at least $1-\alpha$ using $\lceil\log(2K/\alpha)/(2\epsilon^2)\rceil$ draws per point, with the natural logarithm. Use the resulting intervals in Theorem~\ref{thm:test}, undoing the normalization. This is a sampling guarantee and does not remove population ambiguity.
+
+\subsection{Local test in the original functions}\label{sec:localtest}
+
+The local test in Section~\ref{sec:local} also works for uniform changes in $b,c,F$ and small changes in the selected actions on the finite rows. To see this, transform $c(x)$ to $c(x)-mx$. Each unknown function obeys $f(s)-f(s')\le D(s,s')$, with $D$ respectively $L\delta$, $(M-m)(s-s')_+$ or $\omega((s-s')_+)$. These have the triangle inequality by monotonicity and subadditivity. For nearby feasible knots $(s_k,\phi_k)$ clamp the old function between $\max_k[\phi_k-D(s_k,s)]$ and $\min_k[\phi_k+D(s,s_k)]$. The envelopes are ordered, obey the constraints and match the knots. Maxima and minima preserve the inequalities. The change is at most $\max_k|\phi_k-f(s_k)|$, which tends to zero. The reverse implication uses continuity of evaluation. The normalization knots are kept and audited schedules are not changed. No closeness of off-row selectors is required.
+
+\section{A finite dynamic extension and its limits}\label{sec:dynamic}
+
+In a separate finite model let dates, public states, players, actions and the policy menu all be finite. Fix a discount factor $\beta\in[0,1]$. Flow payoffs $U_i(d,s,a,p;\theta)$ and transition probabilities $K_d(s'|s,a,p;\theta)$ are affine in a common parameter $\theta$ that ranges over a nonempty compact polytope given by rational inequalities, on which all transition rows are stochastic. Known institutional rules can restrict available actions. Assume complete information and Markov play: strategies, possibly mixed, depend on the date, the state and the policy. A political player can choose a future implementation state, and entry can incur a sunk cost and change the next feasible actions.
+
+\begin{proposition}[Finite dynamic games: decidability]\label{prop:dynamic}
+Suppose the inputs are rational, including the initial state law and the discount factor, the data are the exact laws of complete state and action paths under each historical policy, one Markov perfect equilibrium is selected per policy, and target welfare is a polynomial with rational coefficients. Then exact compatibility and target identification are decidable by real polynomial inequalities. The largest diameter over histories for this class is attained and can be computed as a real algebraic number.
+\end{proposition}
+
+\begin{proof}
+At each policy and state-date node introduce independent mixed actions $\sigma_i$ on the available actions and continuation values $V_i$, terminal values zero. For each pure current action $b$ let
+\[
+Q_i(b)=\sum_{a_{-i}}\Biggl(\prod_{j\ne i}\sigma_j(a_j)\Biggr)\Biggl[U_i(d,s,(b,a_{-i}),p;\theta)+\beta\sum_{s'}K_d(s'|s,(b,a_{-i}),p;\theta)V_i(d+1,s',p)\Biggr].
+\]
+Impose simplex restrictions, $V_i\ge Q_i(b)$ and $\sigma_i(b)(V_i-Q_i(b))=0$ for every $b$, including in unreached states. By backward induction these are precisely Markov perfect equilibria. Existence follows by finite mixed Nash existence at each step. Form path probabilities by multiplying initial, strategy and transition probabilities. Match these to the data or between two copies. A strict difference in target welfare is a polynomial feasibility test. For the frontier, project the two-copy system onto the absolute difference. Compactness follows from bounded finite horizon payoffs and closed constraints. Quantifier elimination over the reals yields the attainable set, with an attained algebraic maximum when the input is rational. Selection of one equilibrium per policy is included in the variables.
+\end{proof}
+
+This is an application of standard elimination, potentially impractical. It supplies neither the distance law \eqref{eq:T} nor the cheap experimental design result for a dynamic game. A publicly chosen information technology can enter as a costly action with an observable transition. Private signals and endogenous posterior beliefs would need private histories and sequential incentive constraints.
+
+\paragraph{Why a restriction on institutional change is essential.} Consider a known unit-cost-curvature monopolist facing a return of zero or one according to a public implementation state. All historical rules implement zero. If an unobserved authority may switch that state freely at $t$, outcomes zero and one are possible however small $r$ is. A transition restriction or direct evidence about implementation is essential for a shrinking bound. The main class rules out this jump in direct returns.
+
+\section{Relation to earlier work}\label{sec:earlier}
+
+\paragraph{Policy counterfactuals.} Lucas (1976), Section~6 and its equations (16)--(17), explains why optimal rules respond to policy parameters. The structural decision here is which preferences, information and technology remain invariant. McKay and Wolf (2023), Proposition~1 and their equations (11)--(13), use an invariant linear private block in which the policy instrument path is the channel, observed responses to shocks including news, and unique bounded baseline and alternative equilibria. They construct an implementing shock sequence. A paragraph directly after their Proposition~1 discusses non-existence and multiplicity of equilibria. Their Proposition~2 adds a quadratic objective and a unique optimum. These results rule out a universal claim of nonidentification and do not conflict with Theorems~\ref{thm:test}, \ref{thm:frontier} and~\ref{thm:unique}. Theorem~\ref{thm:test} asks which whole economies remain possible with limited variation. Theorem~\ref{thm:regret} evaluates a different oracle criterion.
+
+\paragraph{Counterfactuals in dynamic discrete choice and synthetic controls.} Kalouptsidi, Kitamura, Lima and Souza-Rodrigues (2026), Proposition~1, show that the sharp identified set of counterfactual choice probabilities in single-agent dynamic choice is a connected manifold whose dimension is the rank of a matrix; their Proposition~5 gives the sharp set for a low-dimensional outcome, and their Theorem~1 addresses inference. Projection and rank tests have strong precedents. Here equilibrium selection can yield disconnected sets. The maximum over all common histories, which depends on the audit set, is a separate question. Kalouptsidi, Scott and Souza-Rodrigues study the non-identification of counterfactuals in dynamic discrete games (2017) and the identification of counterfactuals in dynamic discrete choice models (2021). Herrera, Mistak and Toni (2026) link synthetic-control gaps to structural propagation and loadings; their Appendix~B.5, equation~(25) and Table~7 examine the rank of a Jacobian and its conditioning. This illustrates the distinction in Section~\ref{sec:mech} between information directions and estimation error. A local Jacobian does not test separated equilibrium branches. Bareinboim and Pearl (2014), Theorem~5 and Corollaries~1--2, give a complete graphical procedure given specified domain discrepancies and permitted experiments. A cyclic game with an unknown selector and quantitative secant restrictions needs a different representation.
+
+\paragraph{Tests and bounds related to Theorem~\ref{thm:test}.} Reguant and Pareschi (2023), Proposition~1, show that piecewise-linear necessary and sufficient equilibrium conditions give sharp bounds on counterfactual outcomes by mixed-integer programs; their Proposition~2 gives valid but non-sharp bounds from outer approximations. Carvajal, Deb, Fenske and Quah (2013) give revealed-preference tests of the Cournot model with unknown costs that take the form of linear programs. Lazzati, Quah and Shirai (2025) give a nonparametric test of pure Nash play in games with monotone best responses and no restriction on equilibrium selection. The interpolation step of Lemma~\ref{lem:interp} is an extension argument of McShane--Whitney and Afriat type. The specific step here is showing that finitely many inequalities suffice for global extensions of \emph{unknown} cost, return and channel functions in this class; the optimization principle is established.
+
+\paragraph{Strategic bounds related to Theorem~\ref{thm:frontier} and Proposition~\ref{prop:selection}.} Canen and Song (2026), Theorem~3.1 and Proposition~3.1, give bounds for public-state transformations under support, information and selection conditions, using envelopes outside the pre-policy support, and show sharpness by two games that differ only outside the support. Equations \eqref{eq:T}--\eqref{eq:witnessx} instead impose quantitative restrictions linking every exposure and policy, and allow reselection. Kline and Tamer (2024), Theorem~3, characterize admissible counterfactual laws by random-set capacity inequalities given a sharp parameter set. They cover randomized selection. Our deterministic case is narrower and computes the cross-history maximum explicitly. Lazzati (2015) uses monotone comparative statics for partial identification of treatment response with social interactions. Massai, Como and Fagnani (2022), Proposition~1, Theorem~3 and Corollary~2, analyze the clipped linear system: the lattice of equilibria with least and greatest elements reached by monotone iteration, generic uniqueness when the spectral radius is at most one, and the size of the jump between the greatest and the least equilibrium in non-expansive networks. This overlaps the zero-distance quadratic case of Proposition~\ref{prop:selection}, and the threshold of Proposition~\ref{prop:vanish} is the Perron--Frobenius theorem applied to the linearization. Wang (2024), Theorem~3.1, shows that the least and most favourable selections in a supermodular game are the least and greatest equilibria. Least and greatest equilibria are established tools. We did not find an earlier statement of the distinction between audited and unaudited spillover schedules with the same modulus, or of the sharp worst-case width as a function of the distance to the nearest tried policy.
+
+\paragraph{Sharpness and stability.} Manski (1990) derives bounds on treatment effects without parametric assumptions. Khan, Saveski and Ugander (2024), Theorem~4.5 and Theorem~A.1, give sharp Lipschitz extrapolation for conditional means. Their approach anticipates the direct-return cones. The response in \eqref{eq:T} can be discontinuous even with Lipschitz returns. Chen and Xiang (2007), Lemma~2.1 and equations (2.2)--(2.3), use the characterization of P-matrices through diagonal matrices in a box and the resulting perturbation bound; they anticipate the diagonal secant argument of Proposition~\ref{prop:closed}. The extra step in \eqref{eq:signed} is sharp signed prediction for two economies with a common history. The argument of Section~\ref{sec:adjustment} is that of Kennan (2001) for positive fixed points of increasing concave maps.
+
+\paragraph{Experiment design.} Akbari, Etesami and Kiyavash (2022), Lemma~3, reduce a graphical design problem to a minimum-weight hitting set. Montiel Olea, Prallon, Qiu, Stoye and Sun (2026), Theorem~1 and equation~(10), show that under a separation condition the worst-case regret of a selection of experimental sites equals one half of the average nearest-site connection cost. Our exact-pilot formula changes that cost to a strategic width and values audits jointly with sites. The adversary that answers every query with the centered outcome is a standard device, and the encoding of Proposition~\ref{prop:knapsack} is a standard reduction from knapsack.
+
+\paragraph{Policy choice and performative prediction.} The minimax-regret rule for a binary choice between a status quo of known welfare and an option with an interval of possible welfare, and its values, are due to Manski (2007, 2009): the regret is $ab/(a+b)$ in the notation of Proposition~\ref{prop:binary}, at most one quarter of the width, and the best non-randomized choice has regret at most one half of it. Stoye (2007), Proposition~1 and Corollary~1, treats many treatments when each can be at its best while all others are at their worst, and gives the rule for two treatments. Theorem~\ref{thm:regret} computes the same criterion over the joint welfare set of Theorem~\ref{thm:test}, where that joint attainability may fail. Kallus and Zhou (2018), Theorem~1, bound loss against a baseline with propensity uncertainty and sampling error. Equation~\eqref{eq:regret} uses the model-specific oracle. Perdomo, Zrnic, Mendler-D\"unner and Hardt (2020), Theorem~3.5, prove convergence of repeated risk minimization with smoothness, strong convexity and small distributional sensitivity. Stability within a model permits disagreement between models, as Theorem~\ref{thm:unique} shows.
+
+\paragraph{The series.} This text is Paper~III of the series ``The Limits of Economic Policy''. Paper~I (Atashbar, 2026b; \url{https://github.com/tatashbar/limits-of-economic-reform}) studies when a reform can be implemented under a monotone voting rule if losses are private information and compensation is bounded by a credible capacity; the present text takes a policy as implemented and asks how well its outcome can be predicted. Paper~II (Atashbar, 2026c; \url{https://github.com/tatashbar/limits-of-rational-expectations}) bounds how far errors in agents' conditional probabilities can move equilibria, by the least fixed point of a monotone map; the present text bounds how far unknown costs, returns and spillovers can move the prediction at an untried policy, by the greatest fixed point of a monotone map. The repository of the present text is \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}.
+
+What this paper adds to these works is the sharp width that separates audited from unaudited spillover schedules, the pair of economies that attains it at all untried policies, with unique equilibria at finitely many of them, and the resulting worst-case cost of pilots and audits.
+
+\section{What is proved and what remains open}\label{sec:open}
+
+Within the stated class, Theorems~\ref{thm:test}, \ref{thm:frontier}, \ref{thm:unique}, \ref{thm:design} and~\ref{thm:regret}, Lemma~\ref{lem:interp} and Propositions~\ref{prop:selection}, \ref{prop:vanish}, \ref{prop:targets}, \ref{prop:knapsack} and~\ref{prop:binary} are proved in the text; the extensions of Sections~\ref{sec:subst}--\ref{sec:dynamic} are proved for the stated special cases only. The results are conditional on observable return prices, common restrictions on primitives and the specified model of play. Theorem~\ref{thm:test} is an exact computational test for polygonal restrictions. Theorem~\ref{thm:frontier} gives matching bounds even with continuous concave moduli. Table~\ref{tab:open} lists the main results with the next question for each.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.18\linewidth}p{0.36\linewidth}p{0.36\linewidth}}
+\toprule
+Question & Strongest result and where it is proved & Remaining gap and next test\\
+\midrule
+\raggedright Feasibility and exact projection & \raggedright Two-way test and optimizing witnesses, Theorem~\ref{thm:test} and Sections~\ref{sec:test}--\ref{sec:local}. & \raggedright Impose correlated unobservables and test whether finite row interpolation survives.\tabularnewline
+\raggedright Sharp frontier & \raggedright Attained joint widths, full range tests and uniqueness, Theorems~\ref{thm:frontier} and~\ref{thm:unique}, Proposition~\ref{prop:targets}. & \raggedright Test adaptive audits under global uniqueness when the final purchase set is unknown.\tabularnewline
+\raggedright Cost of information & \raggedright Least cost against every transcript, Theorem~\ref{thm:design}; grid audits, Proposition~\ref{prop:probe}. & \raggedright Determine exact costs of adaptive noisy probes at a specified confidence level; adaptive audits for given data.\tabularnewline
+\raggedright Selection & \raggedright Pure selection width and dense-policy threshold, Propositions~\ref{prop:selection} and~\ref{prop:vanish}. The lower-bound worlds survive one adjustment convention, Section~\ref{sec:adjustment}. & \raggedright Model persistent institutional states and compare histories with different transition rules.\tabularnewline
+\raggedright Policy choice & \raggedright Joint regret and value of evidence, Theorem~\ref{thm:regret}, Proposition~\ref{prop:binary}, Section~\ref{sec:example}. & \raggedright Impose a shared adoption budget and derive its uniform value; summed pure decisions.\tabularnewline
+\bottomrule
+\end{tabular}
+\caption{Main results and open questions.}\label{tab:open}
+\end{table}
+
+The general claims follow from the arguments in the text; the programs test them on examples and do not establish them. The extensions have complete short proofs in the text under the hypotheses stated there: Propositions~\ref{prop:signed} and~\ref{prop:closed} for a known interaction matrix of any sign (Proposition~\ref{prop:closed} needs a P-matrix and short distances); the grid upper bound, its convergence to the audit frontier, the error bound for moduli with finite initial slope (Proposition~\ref{prop:probe}) and the sampling count (Section~\ref{sec:measure}); the selection result under the adjustment convention (Section~\ref{sec:adjustment}); and the decidability result of Proposition~\ref{prop:dynamic}, which is an application of real quantifier elimination and gives no distance law. In the signed case nothing is proved for an unknown interaction matrix, and no audit or design result is given; for grids no sharp width is given. None of these conclusions has been tested on empirical data.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, \mbox{Astra~6.3} (OpenAI) and \mbox{Claude Fable~5.2} (Anthropic), along with his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the results, their proofs and the first version of the text were obtained with Astra; separate checks, made with \mbox{Claude Fable~5.2}, went through the proofs, recomputed the examples and the numbers in exact arithmetic and compared the cited results with their sources, and led to corrections (the definition of the history set and the case $r=0$ of Theorem~\ref{thm:unique} were made precise, the class of the nonattainment example of Section~\ref{sec:known} was stated, hypotheses were added to two claims of Sections~\ref{sec:mech} and~\ref{sec:measure}, the statements of Theorems~\ref{thm:test}, \ref{thm:frontier} and~\ref{thm:design} and of Proposition~\ref{prop:signed} were made precise, an example on forecast error was corrected and completed, seven results proved in running text became numbered statements, several proofs were written out in full, and credits to earlier work were added). The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, \mbox{Claude Fable~5.2}, which checked the arguments in separate readings and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+{\setlength{\emergencystretch}{8em}\textbf{Status of the claims:} Proved in the text, with the proofs re-derived in separate readings and the statements tested on random instances in exact rational arithmetic: Theorem~\ref{thm:test} and Lemma~\ref{lem:interp} (\prog{code/exact_test/two_economy_programs.py}, which rebuilds whole economies from optimal solutions), Theorem~\ref{thm:frontier} (\prog{code/exact_test/two_economy_programs.py}, \prog{code/sharp_bound/random_pairs.py}, \prog{code/sharp_bound/witnesses.py}), Theorem~\ref{thm:unique} (\prog{code/sharp_bound/witnesses.py}), Propositions~\ref{prop:targets} and~\ref{prop:binary} and Theorem~\ref{thm:regret} (\prog{code/selection_design/selection_and_design.py}), Proposition~\ref{prop:vanish} (the same program, with the linear programs solved exactly and the spectral radius $\rho(J)$ computed in floating point), and Propositions~\ref{prop:signed} and~\ref{prop:closed} (\prog{code/extensions/signed_width.py}). Proved in the text, with the attaining economy checked exactly and the upper bound tested in floating point only: Proposition~\ref{prop:selection} (\prog{code/selection_design/selection_and_design.py}). Proved in the text and re-derived, with the schedule bounds of parts (i) and (ii) tested exactly on random pairs of schedules and the fixed-point statements of parts (ii)--(iv) tested in floating point only: Proposition~\ref{prop:probe} (\prog{code/extensions/grid_audits.py}). Proved in the text and re-derived, not tested by a program as general statements: Theorem~\ref{thm:design}, which rests on Theorem~\ref{thm:frontier} and whose value in the example of Section~\ref{sec:example} is recomputed exactly, and Proposition~\ref{prop:dynamic}, which applies quantifier elimination over the reals, a standard result that is used and not proved here. Proposition~\ref{prop:knapsack} is proved in the text and re-derived; its gadget widths $1$ and $3/4$ were recomputed exactly (\prog{code/selection_design/selection_and_design.py}). The unnumbered claims of Sections~\ref{sec:local}, \ref{sec:fullambiguity}, \ref{sec:vanishing}, \ref{sec:known}, \ref{sec:design} and~\ref{sec:mech}--\ref{sec:measure} are proved where they stand; the least-equilibrium test of Section~\ref{sec:known} was tested in floating point only, and the adjustment convention of Section~\ref{sec:adjustment} was simulated in floating point (\prog{code/extensions/adjustment.py}); the clamp argument of Section~\ref{sec:localtest} and the sampling count of Section~\ref{sec:probes} were checked by \prog{code/extensions/clamp_and_sampling.py}. Every number printed in the examples was recomputed in exact rational arithmetic, except the radius $1/\sqrt3$ of Section~\ref{sec:local}, which was checked in floating point, and the one-line examples $I=\{0,1\}$ of Section~\ref{sec:local} and $\beta=(1,0)$ of Section~\ref{sec:expectations}, which are derived where they stand: Sections~\ref{sec:intro}--\ref{sec:unique} by \prog{code/examples/worked_examples.py}; Section~\ref{sec:example}, Table~\ref{tab:example}, Figure~\ref{fig:width} and the purchase decision by \prog{code/two_firm/example.py}, \prog{code/two_firm/all_histories.py} (which maximizes over all histories) and \prog{code/two_firm/distance_curves.py}; Sections~\ref{sec:selection}--\ref{sec:design} by \prog{code/selection_design/selection_and_design.py}. Quoted from earlier work: the regret values of Proposition~\ref{prop:binary}(i) (Manski, 2007, 2009).\par}
+
+\textbf{Earlier work:} The question goes back to Lucas (1976): which parts of a model stay fixed when policy changes. McKay and Wolf (2023) show that, in linear models with unique equilibria, responses to enough policy shocks identify the effect of a new rule; Kalouptsidi, Kitamura, Lima and Souza-Rodrigues (2026) give sharp identified sets for counterfactuals in single-agent dynamic choice, and Kalouptsidi, Scott and Souza-Rodrigues (2017, 2021) study when counterfactuals in dynamic discrete games and choice models are identified; Herrera, Mistak and Toni (2026) link synthetic-control gaps to a structural model. Bounding equilibrium outcomes by piecewise-linear and mixed-integer programs is due to Reguant and Pareschi (2023); finite linear tests of Nash play with unknown costs go back to Carvajal, Deb, Fenske and Quah (2013), and ordinal tests with unrestricted selection are in Lazzati, Quah and Shirai (2025); sharp counterfactual sets in games with partial identification and multiple equilibria are in Kline and Tamer (2024) and, for decompositions, Canen and Song (2026); monotone comparative statics give bounds with multiple equilibria in Lazzati (2015). Least and greatest equilibria, their computation by monotone iteration and the size of the jump between them in saturated linear networks are in Massai, Como and Fagnani (2022), and Wang (2024) uses them as extreme selections; the comparison of two equilibria through diagonal matrices in a box is used by Chen and Xiang (2007); the uniqueness argument for the least fixed point in Section~\ref{sec:adjustment} is that of Kennan (2001). Sharp extrapolation under Lipschitz restrictions is in Khan, Saveski and Ugander (2024), after Manski (1990). Choosing experimental sites by worst-case regret is in Montiel Olea, Prallon, Qiu, Stoye and Sun (2026), and minimum-cost intervention design in Akbari, Etesami and Kiyavash (2022). The minimax-regret rule for a binary choice with an interval of possible effects, and its values, are due to Manski (2007, 2009); Stoye (2007) treats many treatments under joint attainability of extremes. Atashbar (2026a) studies related questions for linear policy rules. What this paper adds: for capacity games with strategic complements and unknown cost, return and spillover functions, an exact finite test of the data, a sharp worst-case width that distinguishes audited from unaudited spillover schedules and is attained by one pair of economies at all untried policies (with unique equilibria when the distance is positive), and the least worst-case cost of pilots and technology audits that follows from it. Read in full: McKay and Wolf (author version, April 2023), Kalouptsidi, Kitamura, Lima and Souza-Rodrigues (author manuscript, April 2026), Herrera, Mistak and Toni (European Central Bank paper), Lucas (1976), Bareinboim and Pearl (2014), Reguant and Pareschi (July 2023 version), Canen and Song (arXiv version 8), Kline and Tamer (arXiv version 1), Khan, Saveski and Ugander (conference version), Massai, Como and Fagnani (arXiv version), Wang (arXiv version 2), Chen and Xiang (author version), Akbari, Etesami and Kiyavash (conference version), Montiel Olea et al.\ (arXiv version 3), Stoye (2006 version), Kallus and Zhou (conference version), Perdomo et al.\ (arXiv version) and Manski (2009). Known to us only through their abstracts or bibliographic records: Carvajal, Deb, Fenske and Quah (2013), Kalouptsidi, Scott and Souza-Rodrigues (2017, 2021), Kennan (2001), Lazzati (2015), Lazzati, Quah and Shirai (2025), Manski (1990) and Manski (2007).
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are in Python~3; they use the standard library, and some also use z3-solver (exact rational optimization) or numpy; the figure script uses matplotlib. They and their saved outputs are at \url{https://github.com/tatashbar/limits-of-policy-counterfactuals}. Each runs from the repository root with \prog{python3 -I -B code/<folder>/<name>.py}, prints what it checks and ends with \prog{RESULT: PASS}; the saved outputs are in \prog{code/outputs/}. \prog{code/examples/worked_examples.py} recomputes the examples of Sections~\ref{sec:intro}--\ref{sec:unique}; \prog{code/exact_test/two_economy_programs.py} solves the programs of Theorem~\ref{thm:test} for two economies, compares the outer maximum with $u$ and $w^\top u$ of Theorem~\ref{thm:frontier} and rebuilds whole economies from the optimal solutions; \prog{code/sharp_bound/random_pairs.py} tests the upper bound of Theorem~\ref{thm:frontier} on random pairs of whole economies; \prog{code/sharp_bound/witnesses.py} checks the constructions \eqref{eq:witness}--\eqref{eq:witnessx} and of Theorem~\ref{thm:unique}, including uniqueness; \prog{code/selection_design/selection_and_design.py} tests Sections~\ref{sec:selection}--\ref{sec:regretsec}; \prog{code/two_firm/example.py}, \prog{code/two_firm/all_histories.py} and \prog{code/two_firm/distance_curves.py} recompute Section~\ref{sec:example}; \prog{code/extensions/signed_width.py} solves the system of Proposition~\ref{prop:signed} exactly and compares it with \eqref{eq:signed}; \prog{code/extensions/adjustment.py}, \prog{code/extensions/grid_audits.py} and \prog{code/extensions/clamp_and_sampling.py} test Sections~\ref{sec:adjustment} and~\ref{sec:measure}; \prog{code/figures/mean_width_by_distance.py} draws Figure~\ref{fig:width} from the formula $u=\min(1,8r,2r+c)$. The proofs establish the results; the programs check the computed statements and test the theorems on examples.\par}
+
+\begin{thebibliography}{99}\small
+\bibitem{AkbariEtAl2022} Akbari, S., Etesami, J. and Kiyavash, N. (2022). Minimum cost intervention design for causal effect identification. \emph{Proceedings of the 39th International Conference on Machine Learning}, PMLR 162, 258--289.
+\bibitem{Atashbar2026a} Atashbar, T. (2026a). Policy-Rule Counterfactuals after the Lucas Critique, Paper 4: Missing policy shocks, and what structure can and cannot buy. Version 1.0. Preprint, not yet peer reviewed. \href{https://doi.org/10.5281/zenodo.24684401}{doi:10.5281/zenodo.24684401}.
+\bibitem{Atashbar2026b} Atashbar, T. (2026b). The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation. The Limits of Economic Policy, Paper I. Version 1.0. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-economic-reform}.
+\bibitem{Atashbar2026c} Atashbar, T. (2026c). The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare. The Limits of Economic Policy, Paper II. Version 1.0. Preprint, not yet peer reviewed. \url{https://github.com/tatashbar/limits-of-rational-expectations}.
+\bibitem{BareinboimPearl2014} Bareinboim, E. and Pearl, J. (2014). Transportability from multiple environments with limited experiments: completeness results. \emph{Advances in Neural Information Processing Systems} 27, 280--288.
+\bibitem{CanenSong2026} Canen, N. and Song, K. (2026). A decomposition approach to counterfactual analysis in game-theoretic models. Version 8, \href{https://arxiv.org/abs/2010.08868}{arXiv:2010.08868}.
+\bibitem{CarvajalEtAl2013} Carvajal, A., Deb, R., Fenske, J. and Quah, J. K.-H. (2013). Revealed preference tests of the Cournot model. \emph{Econometrica} 81(6), 2351--2379.
+\bibitem{ChenXiang2007} Chen, X. and Xiang, S. (2007). Perturbation bounds of P-matrix linear complementarity problems. \emph{SIAM Journal on Optimization} 18, 1250--1265. \href{https://doi.org/10.1137/060653019}{doi:10.1137/060653019}.
+\bibitem{HerreraEtAl2026} Herrera, L., Mistak, J. and Toni, E. (2026). Synthetic controls meet Lucas! Unifying causal effects and structural decompositions. European Central Bank Working Paper 3313.
+\bibitem{KallusZhou2018} Kallus, N. and Zhou, A. (2018). Confounding-robust policy improvement. \emph{Advances in Neural Information Processing Systems} 31. \href{https://arxiv.org/abs/1805.08593}{arXiv:1805.08593}.
+\bibitem{KKLS2026} Kalouptsidi, M., Kitamura, Y., Lima, L. and Souza-Rodrigues, E. (2026). Counterfactual analysis for structural dynamic discrete choice models. \emph{Review of Economic Studies}, article rdag039.
+\bibitem{KSS2017} Kalouptsidi, M., Scott, P. T. and Souza-Rodrigues, E. (2017). On the non-identification of counterfactuals in dynamic discrete games. \emph{International Journal of Industrial Organization} 50, 362--371.
+\bibitem{KSS2021} Kalouptsidi, M., Scott, P. T. and Souza-Rodrigues, E. (2021). Identification of counterfactuals in dynamic discrete choice models. \emph{Quantitative Economics} 12(2), 351--403.
+\bibitem{Kennan2001} Kennan, J. (2001). Uniqueness of positive fixed points for increasing concave functions on $\mathbb{R}^n$: an elementary result. \emph{Review of Economic Dynamics} 4(4), 893--899.
+\bibitem{KhanEtAl2024} Khan, S., Saveski, M. and Ugander, J. (2024). Off-policy evaluation beyond overlap: sharp partial identification under smoothness. \emph{Proceedings of the 41st International Conference on Machine Learning}, PMLR 235, 23734--23757.
+\bibitem{KlineTamer2024} Kline, B. and Tamer, E. (2024). Counterfactual analysis in empirical games. \href{https://arxiv.org/abs/2410.12731}{arXiv:2410.12731}.
+\bibitem{Lazzati2015} Lazzati, N. (2015). Treatment response with social interactions: partial identification via monotone comparative statics. \emph{Quantitative Economics} 6(1), 49--83.
+\bibitem{LQS2025} Lazzati, N., Quah, J. K.-H. and Shirai, K. (2025). An ordinal approach to the empirical analysis of games with monotone best responses. \emph{Quantitative Economics} 16(1), 235--266. \href{https://doi.org/10.3982/QE2192}{doi:10.3982/QE2192}.
+\bibitem{Lucas1976} Lucas, R. E., Jr. (1976). Econometric policy evaluation: a critique. \emph{Carnegie-Rochester Conference Series on Public Policy} 1, 19--46.
+\bibitem{Manski1990} Manski, C. F. (1990). Nonparametric bounds on treatment effects. \emph{American Economic Review} 80(2), 319--323.
+\bibitem{Manski2007} Manski, C. F. (2007). Minimax-regret treatment choice with missing outcome data. \emph{Journal of Econometrics} 139(1), 105--115.
+\bibitem{Manski2009} Manski, C. F. (2009). Diversified policy choice with partial knowledge of policy effectiveness. Institute for Policy Research, Northwestern University, Working Paper WP-09-02.
+\bibitem{MassaiEtAl2022} Massai, L., Como, G. and Fagnani, F. (2022). Equilibria and systemic risk in saturated networks. \emph{Mathematics of Operations Research} 47(3), 1781--1801. \href{https://doi.org/10.1287/moor.2021.1188}{doi:10.1287/moor.2021.1188}.
+\bibitem{McKayWolf2023} McKay, A. and Wolf, C. K. (2023). What can time-series regressions tell us about policy counterfactuals? \emph{Econometrica} 91(5), 1695--1725. \href{https://doi.org/10.3982/ECTA21045}{doi:10.3982/ECTA21045}.
+\bibitem{MontielOleaEtAl2026} Montiel Olea, J. L., Prallon, B., Qiu, C., Stoye, J. and Sun, Y. (2026). Externally valid selection of experimental sites via the k-median problem. Version 3, \href{https://arxiv.org/abs/2408.09187}{arXiv:2408.09187}.
+\bibitem{PerdomoEtAl2020} Perdomo, J., Zrnic, T., Mendler-D\"unner, C. and Hardt, M. (2020). Performative prediction. \emph{Proceedings of the 37th International Conference on Machine Learning}. \href{https://arxiv.org/abs/2002.06673}{arXiv:2002.06673}.
+\bibitem{ReguantPareschi2023} Reguant, M. and Pareschi, F. (2023). Bounding outcomes in counterfactual analysis. Working paper, Northwestern University, July 2023.
+\bibitem{Stoye2007} Stoye, J. (2007). Minimax regret treatment choice with incomplete data and many treatments. \emph{Econometric Theory} 23(1), 190--199.
+\bibitem{Wang2024} Wang, G. (2024). Robust network targeting with multiple Nash equilibria. \href{https://arxiv.org/abs/2410.20860}{arXiv:2410.20860}.
+\end{thebibliography}
+
+\end{document}

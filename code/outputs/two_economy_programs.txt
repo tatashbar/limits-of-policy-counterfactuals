@@ -1,0 +1,82 @@
+instance 0: n=2, channels=1, audited=1, histories=1, r=1/4, u=['1/16', '19/128'], w'u=35/384: ok
+instance 1: n=3, channels=3, audited=0, histories=1, r=1/16, u=['0', '24/343', '41/343'], w'u=3/56: ok
+instance 2: n=3, channels=2, audited=1, histories=2, r=1/16, u=['1/32', '467/10240', '11/256'], w'u=729/20480: ok
+instance 3: n=2, channels=1, audited=0, histories=1, r=1/16, u=['0', '0'], w'u=0: ok
+instance 4: n=2, channels=1, audited=0, histories=1, r=1/16, u=['1/16', '9/512'], w'u=41/1024: ok
+instance 5: n=2, channels=1, audited=1, histories=2, r=1/16, u=['11/128', '1/8'], w'u=43/384: ok
+instance 6: n=2, channels=3, audited=1, histories=1, r=0, u=['1', '1'], w'u=1: ok
+instance 7: n=3, channels=4, audited=0, histories=1, r=0, u=['0', '0', '0'], w'u=0: ok
+instance 8: n=2, channels=2, audited=0, histories=2, r=1/8, u=['35/104', '3/52'], w'u=129/728: ok
+instance 9: n=3, channels=5, audited=1, histories=1, r=1/8, u=['115125/1281496', '90035/1281496', '40105/1281496'], w'u=12305/160187: ok
+instance 10: n=2, channels=2, audited=0, histories=1, r=1/8, u=['21/73', '19/73'], w'u=20/73: ok
+instance 11: n=2, channels=1, audited=1, histories=2, r=1/8, u=['43/256', '1/8'], w'u=257/1792: ok
+instance 12: n=2, channels=3, audited=1, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 13: n=2, channels=2, audited=0, histories=1, r=1/16, u=['1/2', '3/4'], w'u=11/16: ok
+instance 14: n=2, channels=1, audited=0, histories=2, r=1/4, u=['135/256', '1/16'], w'u=139/320: ok
+instance 15: n=2, channels=3, audited=0, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 16: n=2, channels=3, audited=2, histories=1, r=1/16, u=['1', '3/4'], w'u=13/16: ok
+instance 17: n=2, channels=3, audited=2, histories=2, r=0, u=['0', '0'], w'u=0: ok
+instance 18: n=2, channels=1, audited=0, histories=1, r=1/16, u=['0', '1/8'], w'u=3/40: ok
+instance 19: n=3, channels=1, audited=0, histories=1, r=1/4, u=['11/256', '1/16', '0'], w'u=65/1536: ok
+instance 20: n=3, channels=4, audited=2, histories=2, r=1/4, u=['1', '15/16', '1'], w'u=71/72: ok
+instance 21: n=2, channels=4, audited=2, histories=1, r=1/4, u=['1', '1'], w'u=1: ok
+instance 22: n=3, channels=3, audited=1, histories=1, r=1/16, u=['1027/3184', '265/398', '1/32'], w'u=21267/44576: ok
+instance 23: n=2, channels=1, audited=0, histories=2, r=0, u=['0', '0'], w'u=0: ok
+instance 24: n=2, channels=3, audited=2, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 25: n=2, channels=3, audited=2, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 26: n=2, channels=2, audited=1, histories=2, r=1/4, u=['4/123', '16/123'], w'u=4/41: ok
+instance 27: n=2, channels=2, audited=1, histories=1, r=1/4, u=['1/4', '27/64'], w'u=35/96: ok
+instance 28: n=2, channels=2, audited=0, histories=1, r=1/8, u=['29/32', '1/4'], w'u=37/64: ok
+instance 29: n=2, channels=3, audited=1, histories=2, r=1/4, u=['1/24', '1/6'], w'u=1/12: ok
+instance 30: n=2, channels=3, audited=2, histories=1, r=1/4, u=['2715/7888', '182/493'], w'u=4899/13804: ok
+instance 31: n=2, channels=3, audited=0, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 32: n=3, channels=4, audited=1, histories=2, r=1/16, u=['19/212', '9/106', '109/1696'], w'u=329/4240: ok
+instance 33: n=2, channels=2, audited=1, histories=1, r=1/8, u=['64/93', '28/93'], w'u=46/93: ok
+instance 34: n=2, channels=2, audited=1, histories=1, r=1/16, u=['21/236', '5/59'], w'u=41/472: ok
+instance 35: n=2, channels=3, audited=2, histories=2, r=1/4, u=['68/191', '69/191'], w'u=206/573: ok
+instance 36: n=2, channels=4, audited=2, histories=1, r=1/8, u=['1', '1'], w'u=1: ok
+instance 37: n=3, channels=2, audited=1, histories=1, r=1/16, u=['23/1016', '1/16', '277/2032'], w'u=1027/14224: ok
+instance 38: n=3, channels=1, audited=0, histories=2, r=1/16, u=['1/128', '1/64', '139/2048'], w'u=203/8192: ok
+instance 39: n=2, channels=2, audited=1, histories=1, r=1/4, u=['28/61', '41/61'], w'u=69/122: ok
+instance 40: n=2, channels=1, audited=0, histories=1, r=1/4, u=['67/256', '1/16'], w'u=115/1024: ok
+instance 41: n=3, channels=3, audited=2, histories=2, r=0, u=['0', '0', '0'], w'u=0: ok
+instance 42: n=2, channels=2, audited=1, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 43: n=2, channels=1, audited=0, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 44: n=3, channels=5, audited=2, histories=2, r=0, u=['3047/5032', '1', '1160/1887'], w'u=78805/90576: ok
+instance 45: n=2, channels=2, audited=0, histories=1, r=1/4, u=['65/484', '9/121'], w'u=137/1452: ok
+instance 46: n=2, channels=1, audited=1, histories=1, r=1/4, u=['1/8', '19/128'], w'u=43/320: ok
+instance 47: n=3, channels=3, audited=1, histories=2, r=0, u=['0', '0', '0'], w'u=0: ok
+instance 48: n=2, channels=2, audited=2, histories=1, r=1/8, u=['4/63', '67/252'], w'u=233/1260: ok
+instance 49: n=2, channels=1, audited=0, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 50: n=2, channels=3, audited=1, histories=2, r=0, u=['0', '0'], w'u=0: ok
+instance 51: n=3, channels=5, audited=4, histories=1, r=1/16, u=['1', '1', '1'], w'u=1: ok
+instance 52: n=2, channels=1, audited=1, histories=1, r=1/16, u=['1/64', '5/256'], w'u=13/768: ok
+instance 53: n=2, channels=2, audited=0, histories=2, r=1/4, u=['39/64', '1/8'], w'u=63/256: ok
+instance 54: n=2, channels=4, audited=3, histories=1, r=1/4, u=['77/128', '1'], w'u=205/256: ok
+instance 55: n=2, channels=2, audited=1, histories=1, r=1/4, u=['1', '1'], w'u=1: ok
+instance 56: n=2, channels=1, audited=0, histories=2, r=1/8, u=['1/8', '7/128'], w'u=11/160: ok
+instance 57: n=3, channels=3, audited=0, histories=1, r=1/16, u=['2339/7406', '335/7406', '45/1058'], w'u=59/529: ok
+instance 58: n=2, channels=1, audited=1, histories=1, r=1/8, u=['7/16', '1/2'], w'u=15/32: ok
+instance 59: n=2, channels=3, audited=1, histories=2, r=0, u=['0', '0'], w'u=0: ok
+instance 60: n=3, channels=3, audited=1, histories=1, r=1/4, u=['1/4', '11/32', '3987/10240'], w'u=10067/30720: ok
+instance 61: n=3, channels=4, audited=3, histories=1, r=1/4, u=['65/1648', '13/103', '29813/105472'], w'u=34181/158208: ok
+instance 62: n=2, channels=2, audited=1, histories=2, r=0, u=['0', '0'], w'u=0: ok
+instance 63: n=3, channels=2, audited=2, histories=1, r=1/16, u=['1/256', '5/128', '1/32'], w'u=37/1280: ok
+instance 64: n=2, channels=2, audited=1, histories=1, r=1/4, u=['1/16', '0'], w'u=1/48: ok
+instance 65: n=2, channels=1, audited=0, histories=2, r=1/4, u=['3/8', '1/2'], w'u=2/5: ok
+instance 66: n=2, channels=2, audited=0, histories=1, r=1/8, u=['1/2', '9/16'], w'u=33/64: ok
+instance 67: n=2, channels=3, audited=1, histories=1, r=1/8, u=['21/226', '11/452'], w'u=53/904: ok
+instance 68: n=3, channels=1, audited=0, histories=2, r=0, u=['0', '0', '0'], w'u=0: ok
+instance 69: n=3, channels=1, audited=1, histories=1, r=1/4, u=['1/8', '1/16', '85/256'], w'u=367/2048: ok
+instance 70: n=2, channels=1, audited=0, histories=1, r=1/16, u=['19/1024', '1/32'], w'u=51/2048: ok
+instance 71: n=2, channels=2, audited=1, histories=2, r=0, u=['0', '0'], w'u=0: ok
+instance 72: n=2, channels=2, audited=1, histories=1, r=1/4, u=['0', '0'], w'u=0: ok
+instance 73: n=2, channels=4, audited=1, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 74: n=2, channels=2, audited=2, histories=2, r=1/8, u=['23/113', '295/904'], w'u=479/1808: ok
+instance 75: n=2, channels=2, audited=2, histories=1, r=1/4, u=['6/53', '43/212'], w'u=115/848: ok
+instance 76: n=2, channels=2, audited=1, histories=1, r=1/16, u=['17/64', '1/8'], w'u=7/32: ok
+instance 77: n=2, channels=3, audited=2, histories=2, r=1/16, u=['2/3', '13/24'], w'u=77/120: ok
+instance 78: n=2, channels=4, audited=0, histories=1, r=0, u=['0', '0'], w'u=0: ok
+instance 79: n=3, channels=4, audited=1, histories=1, r=0, u=['0', '0', '0'], w'u=0: ok
+80 instances checked, 44 with every u_i strictly between 0 and 1
+RESULT: PASS

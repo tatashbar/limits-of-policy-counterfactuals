@@ -1,0 +1,32 @@
+  neither: u = (Fraction(5, 8), Fraction(5, 8)), mean range [3/16, 13/16], width 5/8, lottery regret 5/32
+PASS Table 1 row 'neither'
+  one: u = (Fraction(7, 16), Fraction(37, 64)), mean range [63/256, 193/256], width 65/128, lottery regret 65/512
+PASS Table 1 row 'one'
+  both: u = (Fraction(7, 16), Fraction(7, 16)), mean range [9/32, 23/32], width 7/16, lottery regret 7/64
+PASS Table 1 row 'both'
+PASS Section 1: 3/16 and 13/16
+PASS Section 1: best single forecast error 5/16 = width/2
+PASS Section 1: both audits give worst error 7/32
+PASS pair sigma=1: x is an equilibrium at t=1/8 (x=(Fraction(13, 16), Fraction(13, 16)))
+PASS pair sigma=1: history centred
+PASS pair sigma=-1: x is an equilibrium at t=1/8 (x=(Fraction(3, 16), Fraction(3, 16)))
+PASS pair sigma=-1: history centred
+PASS audited pair sigma=1: equilibrium at t (x=(Fraction(23, 32), Fraction(23, 32)))
+PASS audited pair sigma=-1: equilibrium at t (x=(Fraction(9, 32), Fraction(9, 32)))
+PASS Section 1: every economy has a unique equilibrium (sup-norm contraction 3/4 < 1)
+PASS Section 4: only equilibria (0,0),(1/2,1/2),(1,1)
+PASS Section 4: one anchor gives x(1/4) in [0,1/2]
+PASS Section 4: two anchors force x(1/4)=1/2
+PASS Section 4: history p=-1/4 identical, x=q=(1/2+p,1/2+p/2)
+PASS Section 4: history p=-1/8 identical, x=q=(1/2+p,1/2+p/2)
+PASS Section 4: history p=0 identical, x=q=(1/2+p,1/2+p/2)
+PASS Section 4: target alpha=0 gives (5/8,9/16)
+PASS Section 4: target alpha=1 gives (3/4,5/8)
+PASS Section 4: two best-response steps contract by alpha/2 <= 1/2
+PASS Section 4: exposure 9/16 gives spillovers 0 and 1/16
+PASS Section 4: histories never expose channel 12 above 1/2
+PASS Section 4: equilateral triangle circumradius 1/sqrt(3) > 1/2 = diameter/2
+PASS Section 6.1: cube construction works for m=1, L=1, r=1/2
+PASS Section 6.1: cube construction works for m=2, L=3, r=1/3
+PASS Section 6.1: cube impossible for m=1, L=1, r=1/4
+RESULT: PASS

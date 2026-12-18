@@ -1,0 +1,3 @@
+(a) 60 random functions and knot sets (three kinds of D): clamp lemma holds
+(b) 2000 random (K, alpha, eps): the stated draw count is the least n with 2K exp(-2 n eps^2) <= alpha
+RESULT: PASS

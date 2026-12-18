@@ -1,0 +1,2 @@
+115 random pairs of economies checked; largest spread/u ratio reached: 1 = 1.0000
+RESULT: PASS

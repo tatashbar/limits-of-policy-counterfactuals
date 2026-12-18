@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The Limits of Policy Counterfactuals: Partial Identification, Strategic Interaction, and Optimal Experimentation"
+authors:
+  - family-names: "Atashbar"
+    given-names: "Tohid"
+    orcid: "https://orcid.org/0009-0006-9907-2777"
+version: "1.0"
+date-released: "2026-12-18"
+license: CC-BY-4.0
+repository-code: "https://github.com/tatashbar/limits-of-policy-counterfactuals"
+abstract: "The Limits of Economic Policy \u2014 Research Series, Paper III. We ask how far the prediction of an untried policy can be pinned down by exact data on the policies that have been tried. We study complete-information games in which each player chooses a capacity in [0,1], marginal costs have known lower and upper slopes, the direct return to each player is Lipschitz in a distance between policies, investments interact through nondecreasing spillover schedules with known concave moduli, and the selection of an equilibrium is unrestricted. When the moduli are piecewise linear, a finite family of linear programs, whose number grows quickly with the data, tests whether the data fit the class and gives the exact set of joint predictions at finitely many untried policies. For general continuous concave moduli, the largest disagreement between two compatible economies, over all data the tried policies could have produced, is the greatest fixed point of an explicit monotone map that depends on the distance to the nearest tried policy. A technology audit of a spillover schedule makes it common to both economies and replaces 2 omega(h/2) by omega(h) in this map, where omega is its modulus; the two coincide when the modulus is linear. One pair of economies attains the bound at all untried policies at once, and, when all Lipschitz constants are positive, a pair with a unique equilibrium at every policy attains it at any finite set of untried policies. The same construction gives the least worst-case cost of pilot policies and technology audits that guarantees a prediction tolerance, and letting purchases respond to earlier findings does not lower it; choosing audits at least cost is at least as hard as a knapsack problem. For a binary adoption decision the known minimax-regret values of Manski apply, and the two economies attain them when the outside option is at the midpoint. In a two-firm example with exact historical data, two compatible economies predict average capacity use of 3/16 and 13/16, so no single forecast can guarantee an error below 5/16; auditing both spillover schedules cuts the worst error, over everything the audits could reveal, to 7/32, and every economy in the example has a unique equilibrium. Extensions cover strategic substitutes with a known interaction matrix, finite dynamic games, where the questions are decidable by quantifier elimination, and audits made only on a grid. This is Paper III of the series \"The Limits of Economic Policy\"; Paper I is \"The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation\" and Paper II is \"The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare\". The paper has not yet been peer reviewed."
+keywords:
+  - "policy counterfactuals"
+  - "partial identification"
+  - "strategic complements"
+  - "multiple equilibria"
+  - "Lucas critique"
+  - "minimax regret"
+  - "experimental design"

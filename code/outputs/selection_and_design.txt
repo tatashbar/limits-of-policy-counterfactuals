@@ -1,0 +1,23 @@
+A. Proposition 5 (selection-only width)
+ok      (8) with shared schedules attains (1 +- u(0,E))/2 exactly; random greatest-least gaps <= u(0,E) (459 coordinates, largest ratio 0.9288) [float test]
+B. Vanishing distance
+ok      omega = min(2h, 1/4): u(0,E) = [Fraction(1, 4), Fraction(1, 4)] (width 1/4), u(0, none) = [Fraction(1, 2), Fraction(1, 2)] (width 1/2)
+ok      omega = h - h^2/2: omega(h) < h and 2 omega(h/2) = h - h^2/4 < h on (0,1] (grid); the largest coordinate of any v <= T(v) is then 0 (argument in Section 7.1)
+ok      u(0,A) != 0 exactly when rho(J) >= 1 (exact LP; 19 instances with rho < 1, 61 with rho > 1)
+ok      rho(J) < 1: u(r,A) = 2r (I-J)^{-1}(L_i/m_i) exactly for all small r tested
+ok      rho(J) > 1: u(2^-k, A) is nonincreasing in k and approaches u(0, A)
+C. Extremal completions of Section 8
+ok      F-bar and F-underbar admissible, through the knots, and bracket a mixture; c-underbar admissible and through the knots (exact, on grids)
+ok      least equilibrium of a true economy is still least in the completed game (60 random rows) [float test]
+D. Nonattainment example
+ok      least play at p=0 is (0,0,1) with prices (0,0,1) for all theta; at p=1 it is (0,0,1) for theta=0 and (1,1,1-theta) for theta>0; means {1/3} and 1-theta/3 in [11/12,1) (exact, theta = k/64)
+ok      without the tie b_3 = 3/2 - b_1 (returns only 1/4-Lipschitz), least play at p=1 can be (1,1,1): mean 1 is attained, so the example needs the one-parameter restriction
+E. Several targets with unique equilibria (exact construction)
+ok      40 random 3-player instances: schedules admissible, measured ones common, contraction constant < 1, (1 +- u(r,A))/2 equilibria at distances 0, r0, 2r0, 3r0+1/10, 1 (57 rows with lambda_i < 1 and S_i > 0 met)
+F. Knapsack gadget of Section 9 (Proposition 9)
+ok      source/sink pair with 2Lr = 1 and 1/4, omega = min(h, 1/2): u = [Fraction(1, 1), Fraction(1, 1)] before audit, [Fraction(1, 1), Fraction(3, 4)] after
+G. Regret formulas of Section 10 (Theorem 10, Proposition 11)
+ok      binary decision: pure regret min(a,b), lottery ab/(a+b) at p = b/(a+b), bounds 1/2 and 1/4 of the diameter in the crossing case, zero otherwise (exact)
+ok      Theorem 10: the vertex LP gives a lottery whose worst regret equals the LP value, no grid lottery and no pure policy does better (exact, 30 random unions of polytopes)
+
+RESULT: PASS
