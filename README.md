@@ -13,7 +13,7 @@ The Limits of Economic Policy — Research Series, Paper III. The series has sev
 - Paper VII: [The Limits of Mechanism Design: Communication Constraints, Payment Caps, and Welfare in Multi-Item Auctions](https://github.com/tatashbar/limits-of-mechanism-design), DOI added after the release
 
 Tohid Atashbar. Version 2.0, 18 December 2026. Not yet peer reviewed.
-DOI: https://doi.org/10.5281/zenodo.25372833 (all versions). Version 2.0: (added after the release)
+DOI: https://doi.org/10.5281/zenodo.25372833 (all versions). Version 2.0: https://doi.org/10.5281/zenodo.25399947
 
 ## What this is
 
