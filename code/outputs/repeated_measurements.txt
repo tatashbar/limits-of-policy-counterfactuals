@@ -1,0 +1,6 @@
+Repeated measurements: the joint bound
+cases: 169  exact risk evaluations: 4896
+P6: (1 - 1/(16n))^n >= 15/16 for n = 1..400 and summand variance <= lam/4: checked
+P5: Hoeffding interval coverage minus (1-alpha) >= 0.0426 over 756 grid points
+failures: []
+RESULT: PASS

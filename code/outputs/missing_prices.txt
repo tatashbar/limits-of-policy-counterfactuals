@@ -1,0 +1,9 @@
+When missing prices matter
+Part A widths (mean target): {'neither': '5/8', 'one': '65/128', 'both': '7/16'}
+Part A: the three subsidy histories are interior and price = action: checked
+Part B: u(s) checked at 41 rational slopes in [1,2]
+  mu=1, b_max=0: slopes [2,2], width 1/5
+  mu=1, b_max=1/2: slopes [1,2], width 5/8
+  (s,b)=(2,0) and (1,1/2): report support ['15/16', '17/16']
+failures: []
+RESULT: PASS

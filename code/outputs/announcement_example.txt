@@ -1,0 +1,49 @@
+PASS incentive change sigma/8 at date 0
+PASS date-0 investments 1/3 and 2/3
+PASS investment centred from date 1 on
+PASS stock gap at date 1 is (1/3,1/6)
+PASS stock gaps decay at rates 1/2 and 3/4
+PASS full-payoff best reply of firm 1 equals 1/3 (sigma=-1)
+PASS full-payoff best reply of firm 1 equals 2/3 (sigma=1)
+PASS e_0 = 1/8 and e_d = 0 for d >= 1
+PASS u_0 = 1/3 and u_d = 0 afterwards
+PASS u_d equals the investment gap of the two economies
+PASS V_d equals the stock gap of the two economies
+PASS bound at date zero = 1/12
+PASS bound through date one = 11/96
+PASS bound over the infinite path = 23/180 (closed form)
+PASS prefix sum through date H-1 plus exact geometric tail = 23/180
+PASS tail bound lambda^{T+1}(w'1 + v'V_max) dominates the omitted cost
+Figure 2 gaps by date (investment, capital, institutional capacity):
+    0 1/3 0 0
+    1 0 1/3 1/6
+    2 0 1/6 1/8
+    3 0 1/12 3/32
+    4 0 1/24 9/128
+    5 0 1/48 27/512
+    6 0 1/96 81/2048
+    7 0 1/192 243/8192
+    8 0 1/384 729/32768
+PASS Figure 2: capital 1/6 and institutional capacity 1/8 at date 2
+PASS varying b: -1 history x = q_spot = 1/3, zero history 1/2 (sigma=-1)
+PASS varying b: target predictions unchanged (sigma=-1)
+PASS varying b: -1 history x = q_spot = 1/3, zero history 1/2 (sigma=1)
+PASS varying b: target predictions unchanged (sigma=1)
+PASS no strategic channel: initial gap 1/4
+PASS no institutional loading: initial gap 2/9
+PASS B halved: x_0 = 7/12; full: 2/3
+PASS best responses contract (slope 1/4 < 1): unique equilibrium
+PASS return on a unit of stock at s = 1/8 reads +1/8 and -1/8
+PASS third economy matches history: r(-1) = r(0) = 0
+PASS third economy is 1-Lipschitz in each coordinate
+PASS value of perfect news in the third economy = 5/144
+PASS own part (1/6)^2/2 = 1/72 = p(1-p)(Q1-Q0)^2/(2m)
+PASS rival's stock contribution (1/8)(1/6) = 1/48
+PASS buy at fee 1/100
+PASS fee 1/48: 5/144 buys, 1/72 alone would reject
+PASS distance economies: news worthless, skip at any positive fee
+PASS dual multipliers (16/15, 4/15) give x_1 - 1/2 <= 1/6, i.e. x_1 <= 2/3
+PASS corner x_1 = 1 impossible: max price 1/2 + 1/8 + 1/8 < 1 = c(1)
+PASS 7/10 excluded
+PASS separate maxima: sum of widths 7/16, largest weighted path distance 3/8
+RESULT: PASS

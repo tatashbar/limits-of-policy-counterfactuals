@@ -1,0 +1,7 @@
+Finite samples: the two-sided risk bound
+A: (1-1/(2n))^n >= 1/2 and increasing for n=1..400: checked
+B: sum_y E(qhat_y-q_y)^2/q_y = (m_+ - 1)/n <= (m-1)/n, exact, 75 cases
+C: two-point minimax / |T-T'| >= 0.066987; smallest observed 0.122173 over 360 pairs
+D: interval-intersection forecast risk <= d(4/n)/2 at 12400 (polygon, n, point) cases; smallest slack -1.11e-16
+failures: []
+RESULT: PASS

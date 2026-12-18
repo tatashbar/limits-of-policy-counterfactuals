@@ -9,15 +9,15 @@
       "orcid": "0009-0006-9907-2777"
     }
   ],
-  "description": "<p>The Limits of Economic Policy — Research Series, Paper III.</p><p>We ask how far the prediction of an untried policy can be pinned down by exact data on the policies that have been tried. We study complete-information games in which each player chooses a capacity in [0,1], marginal costs have known lower and upper slopes, the direct return to each player is Lipschitz in a distance between policies, investments interact through nondecreasing spillover schedules with known concave moduli, and the selection of an equilibrium is unrestricted. When the moduli are piecewise linear, a finite family of linear programs, whose number grows quickly with the data, tests whether the data fit the class and gives the exact set of joint predictions at finitely many untried policies. For general continuous concave moduli, the largest disagreement between two compatible economies, over all data the tried policies could have produced, is the greatest fixed point of an explicit monotone map that depends on the distance to the nearest tried policy. A technology audit of a spillover schedule makes it common to both economies and replaces 2 omega(h/2) by omega(h) in this map, where omega is its modulus; the two coincide when the modulus is linear. One pair of economies attains the bound at all untried policies at once, and, when all Lipschitz constants are positive, a pair with a unique equilibrium at every policy attains it at any finite set of untried policies. The same construction gives the least worst-case cost of pilot policies and technology audits that guarantees a prediction tolerance, and letting purchases respond to earlier findings does not lower it; choosing audits at least cost is at least as hard as a knapsack problem. For a binary adoption decision the known minimax-regret values of Manski apply, and the two economies attain them when the outside option is at the midpoint. In a two-firm example with exact historical data, two compatible economies predict average capacity use of 3/16 and 13/16, so no single forecast can guarantee an error below 5/16; auditing both spillover schedules cuts the worst error, over everything the audits could reveal, to 7/32, and every economy in the example has a unique equilibrium. Extensions cover strategic substitutes with a known interaction matrix, finite dynamic games, where the questions are decidable by quantifier elimination, and audits made only on a grid. This is Paper III of the series \"The Limits of Economic Policy\"; Paper I is \"The Limits of Economic Reform: Political Implementability, Private Information, and Credible Compensation\" and Paper II is \"The Limits of Rational Expectations: Belief Misspecification, Equilibrium Robustness, and Welfare\". The paper has not yet been peer reviewed.</p><p>Not yet peer reviewed.</p><p>The programs and their saved outputs are at https://github.com/tatashbar/limits-of-policy-counterfactuals; README.md gives the commands.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, saved outputs and text CC BY 4.0; programs MIT.</p>",
+  "description": "<p>The Limits of Economic Policy — Research Series, Paper III.</p><p>How far can exact data on tried policies pin down forecasts of an untried policy when investments interact through partly known spillovers and equilibrium selection is unrestricted? With piecewise-linear bounds, finitely many (possibly very many) linear programs test the data and give exact joint predictions at finitely many untried policies. Over all possible data, the largest disagreement is the greatest fixed point of an explicit map; auditing a spillover schedule can only shrink it; two economies attain it at all untried policies. When investment builds capital and institutions, two economies attain the largest disagreement for every finite part of the path and its discounted infinite horizon, given linear stock dynamics from a known finite list, recorded stocks, strategies ignoring stocks and a historical rule shadowing the new one date by date without purchased news. Finitely many records decide whether two infinite stationary records agree. With hidden types and noisy records we separate ambiguity that survives unlimited data from sampling error, characterize least-cost experiments by linear programs, and solve a constructed example where audits and two reforms share a budget. This is Paper III of the series \"The Limits of Economic Policy\", which has seven papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed.</p><p>Not yet peer reviewed.</p><p>The programs and their saved outputs are at https://github.com/tatashbar/limits-of-policy-counterfactuals; README.md gives the commands.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper, saved outputs and text CC BY 4.0; programs MIT.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
     "policy counterfactuals",
     "partial identification",
     "strategic complements",
-    "multiple equilibria",
-    "Lucas critique",
+    "dynamic investment",
+    "equilibrium selection",
     "minimax regret",
     "experimental design"
   ],
@@ -46,8 +46,53 @@
       "identifier": "10.5281/zenodo.24684401",
       "relation": "cites",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/restud/rdag039",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0049-237X(09)70590-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.ijindorg.2022.102915",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/restud/rdaf021",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF00939976",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/01621459.2023.2238941",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1214/08-AOS654",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25374272",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25374124",
+      "relation": "cites",
+      "scheme": "doi"
     }
   ],
-  "version": "1.0",
+  "version": "2.0",
   "language": "eng"
 }

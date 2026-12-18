@@ -1,0 +1,8 @@
+PASS witness spillover schedules obey the modulus (Jensen/subadditivity) on grids (30 classes)
+PASS witness worlds: centred history, target equilibria (1+-u_d)/2, stock gap V_d, welfare gap B_T (30 classes)
+PASS upper bound: |x^A-x^B| <= u_d, |z^A-z^B| <= V_d, welfare gap <= B_T (200 random pairs; 193 tight coordinates)
+PASS midrange forecast within B_T/2 of both worlds
+PASS without recorded historical stocks the stock bound fails (gap 1/16 > V_2 = 1/200); with recorded stocks the two histories differ (so the hypothesis matters)
+PASS same example at the target: the target stocks at date 2 differ by 13/200 > V_2 = 1/200
+PASS separate nearest dates: with recorded spot prices the records fix r(1) = 1 (R = 0) or 3/4 (R = 1/2); every target instrument lies in S, yet the date-0 investments are 1 and 7/8
+RESULT: PASS

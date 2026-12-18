@@ -1,0 +1,5 @@
+Hidden types: sharp population set and identification criterion
+random rational instances completed: 287 of 300
+cases: {'identified': 50, 'not identified': 237, 'uniform': 38}
+failures: 0
+RESULT: PASS

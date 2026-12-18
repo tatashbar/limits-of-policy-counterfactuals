@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 main=limits_of_policy_counterfactuals
 if (( $# == 0 )); then out=$(mktemp -d); else mkdir -p -- "$1"; out=$(cd "$1" && pwd); fi
-cp "paper/$main.tex" "paper/mean_width_by_distance.pdf" "$out/"
+cp "paper/$main.tex" paper/mean_width_by_distance.pdf paper/announcement_paths.pdf paper/regret_by_accuracy.pdf "$out/"
 cd "$out"
 for pass in 1 2 3; do
     if ! "${PDFLATEX:-pdflatex}" -no-shell-escape -halt-on-error -interaction=nonstopmode "$main.tex" >"pass-$pass.log"; then

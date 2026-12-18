@@ -1,0 +1,3 @@
+Continuity of u(r,A) in r
+  960 (instance, r, alpha) triples: alpha*u(r) <= u(alpha r) <= u(r) held in every coordinate
+RESULT: PASS

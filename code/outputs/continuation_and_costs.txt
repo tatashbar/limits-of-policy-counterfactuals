@@ -1,0 +1,10 @@
+PASS A. continuation-adjusted return D_i: own-action derivative of the full payoff (6 random instances, all dates)
+PASS B. purchase comparison E[G|buy]-G(skip) equals the full payoff difference (40 random instances, z_0 != 0)
+PASS B. without the rival term H_ij the comparison differs from the full payoff difference (38 of 40 instances)
+PASS C. value of binary news p(1-p)(Q1-Q0)^2/(2m) (200 random cases)
+PASS D. P-recursion equals the continuation series in D_i (5 random chains, all nodes)
+PASS E. extremal marginal costs are admissible (slopes in [m, M])
+PASS E. they attain the two ends of the cost range exactly
+PASS E. random admissible marginal costs give areas inside the bracket (3000 cases)
+PASS E. mixtures of the two extremes are admissible and fill the bracket
+RESULT: PASS

@@ -1,0 +1,7 @@
+PASS example: R_A B = R_B B, R_A^2 B != R_B^2 B
+PASS example: records 1-3 agree, fourth record capital 56/256 vs 57/256
+PASS example: span test reports a difference
+PASS equality on the first L records implies equality on L+3 records (110 equal, 26 different pairs)
+PASS every first difference occurs within L records (15 first differences at record 3 or later; max first/L = 1)
+PASS the span test of the proof agrees with exhaustive enumeration
+RESULT: PASS

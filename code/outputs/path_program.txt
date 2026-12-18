@@ -1,0 +1,8 @@
+PASS number of variables is 420
+PASS both programs solved
+   LP width 0.12777764723068694  exact B_12 35123252225/274877906944 0.12777764723068685
+PASS LP width equals the exact B_12 to 1e-9
+PASS optimal date-0 investments 1/3 and 2/3
+PASS x_1(0) = 7/10 is infeasible
+PASS x_1(0) = 2/3 is feasible
+RESULT: PASS

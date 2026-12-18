@@ -1,0 +1,9 @@
+Experiments under a hard cap
+Economic implementation: responses g/20, welfare 4H, 1, 4H + 3/2, readings 1/2 + g/40, target H, oracle 11/2 and 1, budget conditions: checked
+Table of chance costs: all 20 cells (+ caps between rows) checked exactly at 42 (q,c) pairs; LP cross-check gap 5.55e-17
+  q=4/5, c=1/4, alpha=1/10: least caps {'pure fixed': '2', 'pure adaptive': '2', 'mixed fixed': '2', 'mixed adaptive': '5/4'}
+Joint budget at q=4/5, c=1/4: {'mixed fixed': '21/13', 'pure fixed': '7/2', 'mixed adaptive': '21/16', 'pure adaptive': '3/2'}
+  Figure 3 curve: R*(1/2) = 21/13, R*(4/5) = 21/16, R*(1) = 21/20
+Backward recursion = enumeration minimum: checked on 4 settings x 20 priors
+failures: []
+RESULT: PASS
