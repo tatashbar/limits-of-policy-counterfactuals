@@ -5,16 +5,15 @@ authors:
   - family-names: "Atashbar"
     given-names: "Tohid"
     orcid: "https://orcid.org/0009-0006-9907-2777"
-version: "2.0"
-doi: "10.5281/zenodo.25399947"
-date-released: "2026-12-18"
+version: "2.1"
+date-released: "2026-12-19"
 license: CC-BY-4.0
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25372833"
     description: "All versions"
 repository-code: "https://github.com/tatashbar/limits-of-policy-counterfactuals"
-abstract: "The Limits of Economic Policy \u2014 Research Series, Paper III. How far can exact data on tried policies pin down forecasts of an untried policy when investments interact through partly known spillovers and equilibrium selection is unrestricted? With piecewise-linear bounds, finitely many (possibly very many) linear programs test the data and give exact joint predictions at finitely many untried policies. Over all possible data, the largest disagreement is the greatest fixed point of an explicit map; auditing a spillover schedule can only shrink it; two economies attain it at all untried policies. When investment builds capital and institutions, two economies attain the largest disagreement for every finite part of the path and its discounted infinite horizon, given linear stock dynamics from a known finite list, recorded stocks, strategies ignoring stocks and a historical rule shadowing the new one date by date without purchased news. Finitely many records decide whether two infinite stationary records agree. With hidden types and noisy records we separate ambiguity that survives unlimited data from sampling error, characterize least-cost experiments by linear programs, and solve a constructed example where audits and two reforms share a budget. This is Paper III of the series \"The Limits of Economic Policy\", which has seven papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
+abstract: "The Limits of Economic Policy \u2014 Research Series, Paper III. How far can exact data on tried policies pin down forecasts of an untried policy when investments interact through partly known spillovers and equilibrium selection is unrestricted? With piecewise-linear bounds, finitely many (possibly very many) linear programs test the data and give exact joint predictions at finitely many untried policies. Over all possible data, the largest disagreement is the greatest fixed point of an explicit map; auditing a spillover schedule can only shrink it; two economies attain it at all untried policies. When investment builds capital and institutions, two economies attain the largest disagreement for every finite part of the path and its discounted infinite horizon, given linear stock dynamics from a known finite list, recorded stocks, strategies ignoring stocks and a historical rule shadowing the new one date by date without purchased news. Finitely many records decide whether two infinite stationary records agree. With hidden types and noisy records we separate ambiguity that survives unlimited data from sampling error, characterize least-cost experiments by linear programs, and solve a constructed example where audits and two reforms share a budget. This is Paper III of the series \"The Limits of Economic Policy\", which has eight papers; the footnote on page 1 lists them with their repositories. The paper has not yet been peer reviewed."
 keywords:
   - "policy counterfactuals"
   - "partial identification"
